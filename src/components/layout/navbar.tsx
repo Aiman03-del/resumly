@@ -10,14 +10,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Logo } from "@/components/logo";
 import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
   { href: "/templates", label: "Templates" },
   { href: "/features", label: "Features" },
+  { href: "/#ats", label: "ATS Checker" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
 ];
@@ -67,17 +66,19 @@ export function Navbar() {
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const linkClass = (href: string) =>
-    `text-sm transition-colors ${isActive(href) ? "text-foreground font-medium" : "text-foreground/60 hover:text-foreground"}`;
+    `text-[15px] transition-colors ${isActive(href) ? "text-[#10132e] font-bold" : "text-slate-500 hover:text-[#10132e]"}`;
 
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <header className="no-print sticky top-0 z-50 border-b border-[#eadfce] bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[76px] max-w-[1300px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <div className="flex items-center gap-10">
-          <Link href="/" aria-label="Resumly home" className="flex items-center">
-            <Logo size={40} priority />
+          <Link href="/" aria-label="Resumly home" className="flex items-center gap-2.5">
+            <span className="flex size-11 items-center justify-center rounded-xl bg-[#d92335] text-[22px] font-extrabold text-white shadow-sm">R</span>
+            <span className="text-[22px] font-extrabold tracking-tight text-[#10132e]">Resumly</span>
+            <span className="hidden rounded-full bg-[#f6e8d2] px-3 py-1 text-xs font-extrabold text-[#d92335] sm:inline-flex">AI ✦</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden items-center gap-9 lg:flex">
             {NAV_LINKS.map((link) => (
               <Link key={link.href} href={link.href} className={linkClass(link.href)}>
                 {link.label}
@@ -91,8 +92,8 @@ export function Navbar() {
             <div className="w-40 h-8" />
           ) : user ? (
             <>
-              <Link href="/builder/new" className="hidden sm:block px-4 py-2 rounded-full bg-primary text-primary-fg text-sm font-medium hover:opacity-90 transition-opacity">
-                New Resume
+              <Link href="/builder/new" className="hidden rounded-full bg-[#10132e] px-6 py-3.5 text-[15px] font-bold text-white shadow-lg transition hover:-translate-y-0.5 sm:block">
+                New Resume →
               </Link>
               <DropdownMenu>
                 <DropdownMenuTrigger
@@ -139,24 +140,24 @@ export function Navbar() {
             </>
           ) : (
             <>
-              <Link href="/login" className="hidden sm:block text-sm font-medium text-foreground/70 hover:text-foreground transition-colors">
-                Sign In
+              <Link href="/login" className="hidden text-[15px] font-bold text-[#10132e] transition hover:text-[#d92335] sm:block">
+                Sign in
               </Link>
-              <Link href="/signup" className="hidden sm:block px-4 py-2 rounded-full bg-primary text-primary-fg text-sm font-medium hover:opacity-90 transition-opacity">
-                Sign Up
+              <Link href="/signup" className="hidden rounded-full bg-[#10132e] px-7 py-3.5 text-[15px] font-bold text-white shadow-lg transition hover:-translate-y-0.5 sm:block">
+                Start free →
               </Link>
             </>
           )}
 
-          <button onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle menu" aria-expanded={menuOpen} className="md:hidden p-1.5 -mr-1.5 text-foreground/70 hover:text-foreground">
+          <button onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle menu" aria-expanded={menuOpen} className="-mr-1.5 p-1.5 text-[#10132e] lg:hidden">
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div className="md:hidden border-t border-border bg-background">
-          <nav className="max-w-6xl mx-auto px-6 py-3 flex flex-col">
+        <div className="border-t border-[#eadfce] bg-white lg:hidden">
+          <nav className="mx-auto flex max-w-[1300px] flex-col px-5 py-3 sm:px-8">
             {NAV_LINKS.map((link) => (
               <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)} className={`py-2.5 ${linkClass(link.href)}`}>
                 {link.label}

@@ -1,64 +1,35 @@
 import Link from "next/link";
-import { Logo } from "@/components/logo";
 
 const FOOTER_LINKS = [
-  {
-    title: "Product",
-    links: [
-      { href: "/templates", label: "Templates" },
-      { href: "/features", label: "Features" },
-      { href: "/pricing", label: "Pricing" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { href: "/", label: "Home" },
-      { href: "/about", label: "About" },
-    ],
-  },
-  {
-    title: "Get started",
-    links: [
-      { href: "/login", label: "Sign In" },
-      { href: "/signup", label: "Sign Up" },
-    ],
-  },
+  { href: "/templates", label: "Templates" },
+  { href: "/features", label: "Features" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/about", label: "About" },
 ];
 
 export function Footer() {
   return (
-    <footer className="no-print border-t border-border bg-background">
-      <div className="max-w-6xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
-          <div className="col-span-2 md:col-span-1">
-            <Link href="/" aria-label="Resumly home" className="inline-flex items-center">
-              <Logo size={44} />
+    <footer className="no-print bg-[#10132e] text-white">
+      <div className="mx-auto flex max-w-[1300px] flex-wrap items-center justify-between gap-8 px-5 py-9 sm:px-8 lg:px-12">
+        <div>
+          <Link href="/" className="text-lg font-extrabold tracking-tight">
+            Resumly
+          </Link>
+          <p className="mt-1 text-sm text-white/55">
+            AI resume builder for people who want interviews.
+          </p>
+        </div>
+        <nav className="flex flex-wrap gap-x-12 gap-y-3" aria-label="Footer">
+          {FOOTER_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm font-medium text-white/85 transition hover:text-white"
+            >
+              {link.label}
             </Link>
-            <p className="mt-3 text-sm text-foreground/60 max-w-xs">
-              Build a clean, professional resume in minutes.
-            </p>
-          </div>
-
-          {FOOTER_LINKS.map((group) => (
-            <div key={group.title}>
-              <h3 className="text-sm font-semibold mb-3">{group.title}</h3>
-              <ul className="space-y-2">
-                {group.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-foreground/60 hover:text-foreground transition-colors">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
           ))}
-        </div>
-
-        <div className="mt-10 pt-6 border-t border-border text-sm text-foreground/50">
-          © {new Date().getFullYear()} Resumly. All rights reserved.
-        </div>
+        </nav>
       </div>
     </footer>
   );
