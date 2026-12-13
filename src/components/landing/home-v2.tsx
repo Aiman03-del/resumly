@@ -103,7 +103,7 @@ function ResumeCard() {
               SELECTED PROJECTS
             </h3>
             <p className="mt-2 text-[13px] leading-5 text-slate-500">
-              FreshHire — fresher-only job board · CineOrbit — movie discovery
+              FreshHire — fresher-only job board · CineOrbit — movie discovery{" "}
               <br className="hidden sm:block" />
               Falcon Warriors — eFootball tournaments · Wavvy — music streaming
             </p>
@@ -130,7 +130,7 @@ function ResumeCard() {
       <motion.div
         animate={reduce ? undefined : { y: [0, -9, 0] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -left-2 bottom-20 flex items-center gap-3 rounded-3xl bg-white p-4 shadow-[0_24px_55px_rgba(16,19,46,0.2)] sm:-left-10 sm:bottom-24 sm:p-5"
+        className="relative z-10 -mt-10 ml-2 flex w-fit items-center gap-3 rounded-3xl bg-white p-4 shadow-[0_24px_55px_rgba(16,19,46,0.2)] sm:absolute sm:-left-10 sm:bottom-24 sm:ml-0 sm:mt-0 sm:p-5"
       >
         <div className="relative flex size-[68px] items-center justify-center rounded-full bg-[conic-gradient(#079669_0_94%,#e8e2d5_94%_100%)] sm:size-[76px]">
           <div className="flex size-[54px] flex-col items-center justify-center rounded-full bg-white sm:size-[60px]">
@@ -150,7 +150,7 @@ function ResumeCard() {
       <motion.div
         animate={reduce ? undefined : { y: [0, 8, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-        className="absolute -bottom-8 right-0 w-[240px] rounded-3xl bg-[#10132e] p-5 text-white shadow-[0_28px_60px_rgba(16,19,46,0.35)] sm:-right-4 sm:w-[280px]"
+        className="relative z-10 ml-auto -mt-6 w-[240px] max-w-[85%] rounded-3xl bg-[#10132e] p-5 text-white shadow-[0_28px_60px_rgba(16,19,46,0.35)] sm:absolute sm:-bottom-8 sm:-right-4 sm:mt-0 sm:w-[280px]"
       >
         <p className="flex items-center gap-1.5 text-[10px] font-extrabold tracking-[0.14em] text-[#f5a623]">
           <Sparkles size={12} /> AI POLISH
