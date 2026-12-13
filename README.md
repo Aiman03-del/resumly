@@ -172,7 +172,7 @@ Create a `.env.local` file in the project root:
 1. **Create a project** in Supabase and copy the project URL and anon key into `.env.local`.
 2. **Create the `resumes` table** with a `user_id` column referencing `auth.users`. Its columns include:
    `title`, `personal_info`, `summary`, `experience`, `education`, `skills`, `projects`, `certifications`, `languages`, `achievements`, `awards`, `publications`, `courses`, `template_id`, `accent_color`, `theme_color`, `section_order`, `status`, `is_public`, `share_id`, `created_at`, `updated_at` and `deleted_at`.
-3. **Apply the SQL migrations** in `supabase/migrations/`. The Trash view needs the `deleted_at` column added by the included migration.
+3. **Add the Trash column:** make sure `resumes.deleted_at` (timestamptz, nullable) exists — the Trash view depends on it.
 4. **Create the usage-quota objects** used by the AI routes: an `api_usage` table and an `increment_api_usage(p_route)` RPC that atomically increments a per-user, per-day counter. The AI routes fail closed (HTTP 503) if this RPC is missing.
 5. **Enable Row Level Security** on `resumes` and add owner-only policies (`auth.uid() = user_id`) for select, insert, update and delete.
 6. **Public share links** are served by the `get_shared_resume(p_share_id)` RPC, so the table itself never needs a public read policy. Verify that the RPC returns only explicitly shared resumes and does not expose private user fields.
@@ -204,7 +204,6 @@ Create a `.env.local` file in the project root:
 resumly/
 ├── e2e/                      # Playwright end-to-end tests
 ├── public/                   # Static assets
-├── supabase/migrations/      # SQL migrations
 └── src/
     ├── app/
     │   ├── (auth)/           # Login and signup

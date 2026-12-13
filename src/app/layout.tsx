@@ -14,6 +14,11 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  keywords: ["resume builder", "ATS-friendly resume", "AI resume", "CV builder", "resume templates", "cover letter"],
+  authors: [{ name: "Aiman Uddin Siam", url: "https://github.com/Aiman03-del" }],
+  creator: "Aiman Uddin Siam",
+  category: "productivity",
+  alternates: { canonical: "/" },
   icons: { icon: "/Resumly.png", apple: "/Resumly.png" },
   openGraph: {
     type: "website",
@@ -24,7 +29,7 @@ export const metadata: Metadata = {
     images: [{ url: "/Resumly.png", width: 500, height: 500, alt: SITE_NAME }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${SITE_NAME} - AI Resume Builder`,
     description: SITE_DESCRIPTION,
     images: ["/Resumly.png"],
@@ -36,6 +41,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebApplication",
+              name: SITE_NAME,
+              url: SITE_URL,
+              description: SITE_DESCRIPTION,
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Web",
+              author: { "@type": "Person", name: "Aiman Uddin Siam", url: "https://github.com/Aiman03-del" },
+            }),
+          }}
+        />
         <SplashScreen />
         <Navbar />
         <main className="min-h-screen">{children}</main>
