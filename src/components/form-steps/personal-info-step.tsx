@@ -132,6 +132,37 @@ export function PersonalInfoStep({
         />
       </div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label className="text-sm font-bold text-[#10132e]">Website <span className="font-medium text-slate-400">(optional)</span></label>
+          <input
+            {...register("website")}
+            onBlur={fieldBlur(register("website").onBlur)}
+            className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
+            placeholder="yourwebsite.com"
+          />
+        </div>
+        <div>
+          <label className="text-sm font-bold text-[#10132e]">GitHub <span className="font-medium text-slate-400">(optional)</span></label>
+          <input
+            {...register("github")}
+            onBlur={fieldBlur(register("github").onBlur)}
+            className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
+            placeholder="github.com/username"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label className="text-sm font-bold text-[#10132e]">LinkedIn <span className="font-medium text-slate-400">(optional)</span></label>
+        <input
+          {...register("linkedin")}
+          onBlur={fieldBlur(register("linkedin").onBlur)}
+          className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
+          placeholder="linkedin.com/in/username"
+        />
+      </div>
+
     </div>
   );
 }

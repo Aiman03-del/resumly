@@ -43,7 +43,7 @@ export function buildResumeText(resume: Rec, options: { includeName?: boolean } 
   return [
     ...(options.includeName ? [`Candidate name: ${text(info.fullName, 80) || "not stated"}`] : []),
     `Target role/title: ${text(info.role, 80) || "not stated"}`,
-    `Contact: email ${text(info.email) ? "provided" : "missing"}, phone ${text(info.phone) ? "provided" : "missing"}, location ${text(info.location) ? "provided" : "missing"}`,
+    `Contact: email ${text(info.email) ? "provided" : "missing"}, phone ${text(info.phone) ? "provided" : "missing"}, location ${text(info.location) ? "provided" : "missing"}, website ${text(info.website) || "missing"}, GitHub ${text(info.github) || "missing"}, LinkedIn ${text(info.linkedin) || "missing"}`,
     `Summary: ${text(resume.summary, 800) || "(empty)"}`,
     `Experience:\n${experience.join("\n") || "(none)"}`,
     `Education:\n${education.join("\n") || "(none)"}`,

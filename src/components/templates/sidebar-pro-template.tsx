@@ -1,4 +1,5 @@
 import type { ResumeData } from "@/types/resume";
+import { ProfileLinks } from "./profile-links";
 import { normalizeOrder, pickOrder } from "@/lib/section-order";
 import { renderSections } from "@/lib/render-sections";
 import { AdditionalResumeSections } from "./additional-resume-sections";
@@ -103,6 +104,7 @@ export function SidebarProTemplate({ data }: { data: ResumeData }) {
           <p>{data.personalInfo.email}</p>
           <p>{data.personalInfo.phone}</p>
           {data.personalInfo.location && <p>{data.personalInfo.location}</p>}
+          <ProfileLinks info={data.personalInfo} stacked />
         </div>
 
         {renderSections(sidebarOrder, sidebarSections)}

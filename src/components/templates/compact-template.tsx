@@ -1,5 +1,6 @@
 import type { ResumeData } from "@/types/resume";
 import { joinContact } from "@/lib/contact-line";
+import { ProfileLinks } from "./profile-links";
 import { normalizeOrder, pickOrder } from "@/lib/section-order";
 import { renderSections } from "@/lib/render-sections";
 import { AdditionalResumeSections } from "./additional-resume-sections";
@@ -88,6 +89,7 @@ export function CompactTemplate({ data }: { data: ResumeData }) {
             <p className="text-primary text-xs font-medium">{data.personalInfo.role}</p>
           )}
           <p className="text-neutral-500 text-[11px]">{joinContact([data.personalInfo.email, data.personalInfo.phone])}</p>
+          <ProfileLinks info={data.personalInfo} className="text-neutral-500 text-[11px] break-all" />
         </div>
         {data.personalInfo.location && (
           <p className="text-neutral-400 text-[11px] shrink-0">{data.personalInfo.location}</p>

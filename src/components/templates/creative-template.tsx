@@ -1,4 +1,5 @@
 import type { ResumeData } from "@/types/resume";
+import { ProfileLinks } from "./profile-links";
 import { ResumeLink } from "@/components/resume-link";
 import { displayUrl } from "@/lib/link-utils";
 import { normalizeOrder, pickOrder } from "@/lib/section-order";
@@ -143,6 +144,7 @@ export function CreativeTemplate({ data }: { data: ResumeData }) {
         <div className="space-y-1 text-xs text-neutral-300 mb-8">
           <p>{data.personalInfo.email}</p>
           <p>{data.personalInfo.phone}</p>
+          <ProfileLinks info={data.personalInfo} stacked />
         </div>
 
         {renderSections(sidebarOrder, sidebarSections)}

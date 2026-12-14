@@ -2,6 +2,7 @@ import type { ResumeData } from "@/types/resume";
 import { ResumeLink } from "@/components/resume-link";
 import { displayUrl } from "@/lib/link-utils";
 import { joinContact } from "@/lib/contact-line";
+import { ProfileLinks } from "./profile-links";
 import { normalizeOrder, pickOrder, type SectionKey } from "@/lib/section-order";
 import { renderSections } from "@/lib/render-sections";
 import { AdditionalResumeSections } from "./additional-resume-sections";
@@ -111,6 +112,7 @@ export function BoldTemplate({ data }: { data: ResumeData }) {
         <p className="text-primary-fg/80 text-xs mt-2">
           {joinContact([data.personalInfo.email, data.personalInfo.phone, data.personalInfo.location])}
         </p>
+          <ProfileLinks info={data.personalInfo} className="text-primary-fg/80 text-xs mt-0.5 break-all" />
       </header>
 
       <div className="p-10">

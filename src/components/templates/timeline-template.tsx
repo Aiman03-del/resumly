@@ -1,5 +1,6 @@
 import type { ResumeData } from "@/types/resume";
 import { joinContact } from "@/lib/contact-line";
+import { ProfileLinks } from "./profile-links";
 import { normalizeOrder, pickOrder, type SectionKey } from "@/lib/section-order";
 import { renderSections } from "@/lib/render-sections";
 import { AdditionalResumeSections } from "./additional-resume-sections";
@@ -99,6 +100,7 @@ export function TimelineTemplate({ data }: { data: ResumeData }) {
         <p className="text-neutral-500 text-xs mt-1">
           {joinContact([data.personalInfo.email, data.personalInfo.phone, data.personalInfo.location])}
         </p>
+          <ProfileLinks info={data.personalInfo} className="text-neutral-500 text-xs mt-0.5 break-all" />
       </header>
 
       {renderSections(order, sections)}

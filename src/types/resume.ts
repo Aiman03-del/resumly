@@ -7,6 +7,9 @@ export const personalInfoSchema = z.object({
   phone: z.string().min(6, "Enter a valid phone number"),
   role: z.string().optional(),
   location: z.string().optional(),
+  website: z.string().optional(),
+  github: z.string().optional(),
+  linkedin: z.string().optional(),
   photoUrl: z.string().optional(),
 });
 
@@ -77,6 +80,9 @@ export interface ResumeData {
     phone: string;
     role?: string;
     location?: string;
+    website?: string;
+    github?: string;
+    linkedin?: string;
     photoUrl?: string;
     fontFamily?: string;
     pageTarget?: "auto" | "1" | "2";
