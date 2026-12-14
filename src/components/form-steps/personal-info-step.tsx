@@ -10,20 +10,27 @@ export function PersonalInfoStep({
   defaultValues,
   onChange,
   onValidityChange,
+  showErrors = false,
 }: {
   defaultValues: Partial<PersonalInfo>;
   onChange: (data: PersonalInfo) => void;
   onValidityChange: (valid: boolean) => void;
+  /** Set when the user tries to continue with the step still incomplete. */
+  showErrors?: boolean;
 }) {
   const {
     register,
     control,
     setValue,
     trigger,
-    formState: { errors, isValid },
+    formState: { errors, isValid, touchedFields },
   } = useForm<PersonalInfo>({
     resolver: zodResolver(personalInfoSchema),
+    // Validate as the user types (validity/next gating stays live), but only
+    // *show* an error once its field has been touched (blurred) or the user
+    // has tried to continue — never on first load.
     mode: "onChange",
+    reValidateMode: "onChange",
     defaultValues,
   });
 
@@ -37,12 +44,21 @@ export function PersonalInfoStep({
     trigger();
   }, [trigger]);
 
-  // Push changes up on every change
-  const handleBlur = () => onChange(values as PersonalInfo);
+  // Push changes up on blur, composed with react-hook-form's own onBlur so
+  // the field is marked touched (that is what reveals its error message).
+  const fieldBlur =
+    (registerOnBlur: (event: React.FocusEvent) => void) =>
+    (event: React.FocusEvent) => {
+      void registerOnBlur(event);
+      onChange(values as PersonalInfo);
+    };
+
+  const visibleError = (field: "fullName" | "email" | "phone") =>
+    showErrors || touchedFields[field] ? errors[field]?.message : undefined;
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg sm:text-xl font-semibold">Personal Information</h2>
+      <h2 className="text-xl font-extrabold tracking-tight text-[#10132e] sm:text-2xl">Personal Information</h2>
 
       <ImageUpload
         value={values.photoUrl}
@@ -57,23 +73,23 @@ export function PersonalInfoStep({
       />
 
       <div>
-        <label className="text-sm font-medium">Full Name</label>
+        <label className="text-sm font-bold text-[#10132e]">Full Name</label>
         <input
           {...register("fullName")}
-          onBlur={handleBlur}
-          className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+          onBlur={fieldBlur(register("fullName").onBlur)}
+          className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
           placeholder="John Doe"
         />
-        {errors.fullName && <p className="text-xs text-red-500 mt-1">{errors.fullName.message}</p>}
+        {visibleError("fullName") && <p className="mt-1.5 text-xs font-medium text-[#d92335]">{visibleError("fullName")}</p>}
       </div>
 
       <div>
-        <label className="text-sm font-medium">Role / Title</label>
+        <label className="text-sm font-bold text-[#10132e]">Role / Title</label>
         <input
           {...register("role")}
-          onBlur={handleBlur}
+          onBlur={fieldBlur(register("role").onBlur)}
           list="role-suggestions"
-          className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+          className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
           placeholder="e.g. Web Developer, Graphic Designer"
         />
         <datalist id="role-suggestions">
@@ -85,33 +101,33 @@ export function PersonalInfoStep({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="text-sm font-medium">Email</label>
+          <label className="text-sm font-bold text-[#10132e]">Email</label>
           <input
             {...register("email")}
-            onBlur={handleBlur}
-            className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+            onBlur={fieldBlur(register("email").onBlur)}
+            className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
             placeholder="john@example.com"
           />
-          {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>}
+          {visibleError("email") && <p className="mt-1.5 text-xs font-medium text-[#d92335]">{visibleError("email")}</p>}
         </div>
         <div>
-          <label className="text-sm font-medium">Phone</label>
+          <label className="text-sm font-bold text-[#10132e]">Phone</label>
           <input
             {...register("phone")}
-            onBlur={handleBlur}
-            className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+            onBlur={fieldBlur(register("phone").onBlur)}
+            className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
             placeholder="+880 1XXXXXXXXX"
           />
-          {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone.message}</p>}
+          {visibleError("phone") && <p className="mt-1.5 text-xs font-medium text-[#d92335]">{visibleError("phone")}</p>}
         </div>
       </div>
 
       <div>
-        <label className="text-sm font-medium">Location</label>
+        <label className="text-sm font-bold text-[#10132e]">Location</label>
         <input
           {...register("location")}
-          onBlur={handleBlur}
-          className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+          onBlur={fieldBlur(register("location").onBlur)}
+          className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
           placeholder="Dhaka, Bangladesh"
         />
       </div>

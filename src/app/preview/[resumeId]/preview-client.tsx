@@ -32,17 +32,17 @@ export function PreviewClient({ resumeId, data, templateId, accentColor }: Previ
 
   return (
     <TooltipProvider>
-      <div className="no-print sticky top-16 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <div className="no-print sticky top-[76px] z-40 border-b border-[#eadfce] bg-[#f7f1e6]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-3 sm:px-6">
           <Link
             href="/dashboard"
-            className="flex items-center gap-1.5 text-sm text-foreground/60 hover:text-foreground transition-colors"
+            className="flex shrink-0 items-center gap-1.5 rounded-full border border-[#e4d8c3] bg-white px-3 py-2 text-sm font-bold text-[#10132e] shadow-sm transition hover:bg-[#f3e7d3] sm:px-4"
           >
             <ArrowLeft size={16} />
             <span className="hidden sm:inline">Dashboard</span>
           </Link>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             <AtsCheck data={data} />
             <JobMatch data={data} />
             <CoverLetter data={data} />
@@ -52,7 +52,7 @@ export function PreviewClient({ resumeId, data, templateId, accentColor }: Previ
                 render={
                   <Link
                     href={`/builder/${resumeId}`}
-                    className="p-2 sm:p-2.5 rounded-lg border border-border hover:bg-muted transition-colors"
+                    className="rounded-full border border-[#e4d8c3] bg-white p-2.5 text-[#10132e] shadow-sm transition hover:bg-[#f3e7d3]"
                     aria-label="Edit"
                   >
                     <Pencil size={16} />
@@ -67,7 +67,7 @@ export function PreviewClient({ resumeId, data, templateId, accentColor }: Previ
                 render={
                   <button
                     onClick={() => window.print()}
-                    className="p-2 sm:p-2.5 rounded-lg border border-border hover:bg-muted transition-colors"
+                    className="rounded-full border border-[#e4d8c3] bg-white p-2.5 text-[#10132e] shadow-sm transition hover:bg-[#f3e7d3]"
                     aria-label="Print"
                   >
                     <Printer size={16} />
@@ -86,9 +86,24 @@ export function PreviewClient({ resumeId, data, templateId, accentColor }: Previ
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto py-6 sm:py-8 px-4 sm:px-6">
-        <PageStatusPill data={data} templateId={templateId} height={contentHeight} />
-        <div className="rounded-lg overflow-hidden shadow-lg bg-white print:hidden">
+      <div className="bg-[#f7f1e6] text-[#10132e]">
+        <div className="mx-auto max-w-5xl px-3 py-6 sm:px-6 sm:py-10">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div className="min-w-0">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.12em] text-[#d92335] shadow-sm">
+                <span className="size-2 rounded-full bg-[#d92335]" />
+                PREVIEW
+              </span>
+              <h1 className="mt-3 max-w-[85vw] truncate text-2xl sm:max-w-xl font-extrabold tracking-tight sm:text-3xl">
+                {data.personalInfo.fullName || "Your resume"}
+              </h1>
+              <p className="mt-1 text-sm text-slate-500">
+                Check it over, run the AI tools, then download or share it.
+              </p>
+            </div>
+          </div>
+          <PageStatusPill data={data} templateId={templateId} height={contentHeight} />
+          <div className="overflow-hidden rounded-[20px] bg-white shadow-[0_30px_70px_rgba(16,19,46,0.18)] ring-1 ring-[#eadfce] print:hidden">
           <ScaledPreview>
             <ResumeRenderer templateId={templateId} data={data} accentColor={accentColor} />
           </ScaledPreview>
@@ -98,8 +113,9 @@ export function PreviewClient({ resumeId, data, templateId, accentColor }: Previ
           aria-hidden
           className="print-area fixed left-[-10000px] top-0 w-[800px] pointer-events-none print:static print:left-auto print:w-full print:pointer-events-auto"
         >
-          <div ref={resumeRef}>
-            <ResumeRenderer templateId={templateId} data={data} accentColor={accentColor} />
+            <div ref={resumeRef}>
+              <ResumeRenderer templateId={templateId} data={data} accentColor={accentColor} />
+            </div>
           </div>
         </div>
       </div>

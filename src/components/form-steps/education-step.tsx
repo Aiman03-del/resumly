@@ -36,32 +36,32 @@ export function EducationStep({
 
   return (
     <div className="space-y-5">
-      <h2 className="text-lg sm:text-xl font-semibold">Education</h2>
+      <h2 className="text-xl font-extrabold tracking-tight text-[#10132e] sm:text-2xl">Education</h2>
 
       {fields.map((field, index) => (
-        <div key={field.id} className="p-4 rounded-xl border border-border space-y-3 relative">
+        <div key={field.id} className="relative space-y-3 rounded-3xl border border-[#eadfce] bg-[#fffdf8] p-4 sm:p-5">
           <button
             type="button"
             onClick={() => handleRemove(index)}
-            className="absolute top-3 right-3 text-foreground/40 hover:text-red-500"
+            className="absolute top-3 right-3 text-foreground/40 hover:text-[#d92335]"
           >
             <Trash2 size={16} />
           </button>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium">Institution</label>
+              <label className="text-sm font-bold text-[#10132e]">Institution</label>
               <input
                 {...register(`items.${index}.institution`)}
-                className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+                className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
                 placeholder="University name"
               />
             </div>
             <div>
-              <label className="text-sm font-medium">Degree</label>
+              <label className="text-sm font-bold text-[#10132e]">Degree</label>
               <input
                 {...register(`items.${index}.degree`)}
-                className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+                className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
                 placeholder="B.Sc. in Computer Science"
               />
             </div>
@@ -69,14 +69,14 @@ export function EducationStep({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium">Start Date</label>
+              <label className="text-sm font-bold text-[#10132e]">Start Date</label>
               <input {...register(`items.${index}.startDate`)} type="month"
-                className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20" />
+                className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base" />
             </div>
             <div>
-              <label className="text-sm font-medium">End Date</label>
+              <label className="text-sm font-bold text-[#10132e]">End Date</label>
               <input {...register(`items.${index}.endDate`)} type="month"
-                className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20" />
+                className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base" />
             </div>
           </div>
         </div>
@@ -85,7 +85,7 @@ export function EducationStep({
       <button
         type="button"
         onClick={() => append({ institution: "", degree: "", startDate: "", endDate: "" })}
-        className="flex items-center gap-1.5 text-sm text-primary font-medium"
+        className="flex items-center gap-1.5 text-sm font-bold text-[#d92335] hover:underline"
       >
         <Plus size={16} /> Add Education
       </button>

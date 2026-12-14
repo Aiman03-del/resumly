@@ -41,7 +41,7 @@ export function SkillsStep({
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg sm:text-xl font-semibold">Skills</h2>
+      <h2 className="text-xl font-extrabold tracking-tight text-[#10132e] sm:text-2xl">Skills</h2>
 
       <div className="relative">
         <input
@@ -62,7 +62,7 @@ export function SkillsStep({
           }}
           onFocus={() => setShowSuggestions(true)}
           placeholder="Type a skill and press Enter (e.g. React, TypeScript)"
-          className="w-full min-w-0 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+          className="w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
         />
 
         {showSuggestions && suggestions.length > 0 && (
@@ -75,7 +75,7 @@ export function SkillsStep({
                   event.preventDefault();
                   commitSkill(skill);
                 }}
-                className="w-full text-left px-3 py-2 text-sm hover:bg-muted"
+                className="w-full px-4 py-2.5 text-left text-sm text-[#10132e] hover:bg-[#f3e7d3]"
               >
                 {skill}
               </button>
@@ -88,7 +88,7 @@ export function SkillsStep({
         {skills.map((skill) => (
           <span
             key={skill}
-            className="max-w-full flex items-center gap-1.5 bg-primary/10 text-primary px-3 py-1.5 rounded-full text-sm break-all"
+            className="max-w-full flex items-center gap-1.5 rounded-full bg-[#f6e8d2] px-3.5 py-1.5 text-sm font-medium text-[#10132e] break-all"
           >
             {skill}
             <button type="button" onClick={() => removeSkill(skill)} aria-label={`Remove ${skill}`}>

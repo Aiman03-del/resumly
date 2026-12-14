@@ -124,7 +124,7 @@ export function JobMatch({ data }: { data: ResumeData }) {
               type="button"
               onClick={() => setOpen(true)}
               aria-label="Match to a job"
-              className="p-2 sm:p-2.5 rounded-lg bg-accent/10 text-accent border border-accent/30 hover:bg-accent/20 transition-colors"
+              className="rounded-full border border-[#f5a623]/60 bg-[#f6e8d2] p-2.5 text-[#10132e] shadow-sm transition hover:bg-[#f3e7d3]"
             />
           }
         >
@@ -154,13 +154,13 @@ export function JobMatch({ data }: { data: ResumeData }) {
                   role="dialog"
                   aria-modal="true"
                   aria-label="Job match"
-                  className="bg-background rounded-2xl max-w-xl w-full max-h-[85vh] overflow-hidden flex flex-col"
+                  className="rounded-[28px] bg-white text-[#10132e] shadow-2xl max-w-xl w-full max-h-[85vh] overflow-hidden flex flex-col"
                 >
-                  <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
+                  <div className="flex items-center justify-between px-5 py-4 shrink-0 border-b border-[#eadfce]">
                     <span className="flex items-center gap-2 font-medium">
-                      <Target size={16} className="text-accent" /> Job match
+                      <Target size={16} className="text-[#f5a623]" /> Job match
                     </span>
-                    <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="text-foreground/50 hover:text-foreground">
+                    <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="rounded-full p-1 text-slate-400 transition hover:bg-[#f3e7d3] hover:text-[#10132e]">
                       <X size={18} />
                     </button>
                   </div>
@@ -180,7 +180,7 @@ export function JobMatch({ data }: { data: ResumeData }) {
                           rows={10}
                           maxLength={MAX_LENGTH + 500}
                           placeholder="Paste the full job posting here: responsibilities, requirements, and skills."
-                          className="w-full rounded-xl border border-border bg-transparent p-3 text-sm outline-none focus:border-primary resize-y"
+                          className="w-full rounded-3xl border border-[#e4d8c3] bg-[#f7f1e6]/70 p-4 text-sm outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 resize-y"
                         />
                         <div className="flex items-center justify-between gap-3">
                           <span className={`text-xs ${trimmedLength > MAX_LENGTH ? "text-red-500" : "text-foreground/50"}`}>
@@ -190,7 +190,7 @@ export function JobMatch({ data }: { data: ResumeData }) {
                             type="button"
                             onClick={() => void run()}
                             disabled={!canRun}
-                            className="px-4 py-1.5 rounded-full bg-primary text-primary-fg text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="rounded-full bg-[#d92335] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#c31e30] disabled:opacity-40 disabled:cursor-not-allowed"
                           >
                             Analyze match
                           </button>
@@ -242,7 +242,7 @@ export function JobMatch({ data }: { data: ResumeData }) {
                             <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground/50 mb-3">How to tailor your resume</h3>
                             <ul className="space-y-2.5">
                               {result.suggestions.map((suggestion) => (
-                                <li key={suggestion.title} className="rounded-xl border border-border p-3">
+                                <li key={suggestion.title} className="rounded-3xl border border-[#eadfce] bg-[#fffdf8] p-4">
                                   <div className="flex items-start justify-between gap-3">
                                     <p className="text-sm font-medium">{suggestion.title}</p>
                                     <span className={`shrink-0 text-[10px] font-medium uppercase tracking-wide px-2 py-0.5 rounded-full ${priorityStyle[suggestion.priority]}`}>
@@ -270,7 +270,7 @@ export function JobMatch({ data }: { data: ResumeData }) {
                           setResult(null);
                           setError(null);
                         }}
-                        className="shrink-0 flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border border-border hover:bg-muted transition-colors"
+                        className="shrink-0 flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border border-[#e4d8c3] bg-white transition hover:bg-[#f3e7d3]"
                       >
                         <ArrowLeft size={12} /> New job
                       </button>

@@ -17,7 +17,7 @@ import type { User } from "@supabase/supabase-js";
 const NAV_LINKS = [
   { href: "/templates", label: "Templates" },
   { href: "/features", label: "Features" },
-  { href: "/#ats", label: "ATS Checker" },
+  { href: "/ats-checker", label: "ATS Checker" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
 ];

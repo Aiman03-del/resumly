@@ -47,37 +47,37 @@ export function ExperienceStep({
 
   return (
     <div className="space-y-5">
-      <h2 className="text-lg sm:text-xl font-semibold">Work Experience</h2>
+      <h2 className="text-xl font-extrabold tracking-tight text-[#10132e] sm:text-2xl">Work Experience</h2>
 
       {fields.map((field, index) => {
         const row = liveItems[index];
         const hasDescription = (row?.description ?? "").trim().length > 0;
 
         return (
-        <div key={field.id} className="p-4 rounded-xl border border-border space-y-3 relative">
+        <div key={field.id} className="relative space-y-3 rounded-3xl border border-[#eadfce] bg-[#fffdf8] p-4 sm:p-5">
           <button
             type="button"
             onClick={() => handleRemove(index)}
             disabled={polishingIndex !== null}
-            className="absolute top-3 right-3 text-foreground/40 hover:text-red-500 disabled:opacity-30 disabled:pointer-events-none"
+            className="absolute top-3 right-3 text-foreground/40 hover:text-[#d92335] disabled:opacity-30 disabled:pointer-events-none"
           >
             <Trash2 size={16} />
           </button>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium">Company</label>
+              <label className="text-sm font-bold text-[#10132e]">Company</label>
               <input
                 {...register(`items.${index}.company`)}
-                className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+                className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
                 placeholder="Acme Inc."
               />
             </div>
             <div>
-              <label className="text-sm font-medium">Role</label>
+              <label className="text-sm font-bold text-[#10132e]">Role</label>
               <input
                 {...register(`items.${index}.role`)}
-                className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+                className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
                 placeholder="Software Engineer"
               />
             </div>
@@ -85,26 +85,26 @@ export function ExperienceStep({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium">Start Date</label>
+              <label className="text-sm font-bold text-[#10132e]">Start Date</label>
               <input
                 {...register(`items.${index}.startDate`)}
                 type="month"
-                className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+                className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
               />
             </div>
             <div>
-              <label className="text-sm font-medium">End Date (leave blank if current)</label>
+              <label className="text-sm font-bold text-[#10132e]">End Date (leave blank if current)</label>
               <input
                 {...register(`items.${index}.endDate`)}
                 type="month"
-                className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+                className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-sm font-medium">Description</label>
+              <label className="text-sm font-bold text-[#10132e]">Description</label>
               {hasDescription && (
                 <PolishButton
                   section="experience-description"
@@ -120,11 +120,11 @@ export function ExperienceStep({
                 {...register(`items.${index}.description`)}
                 rows={3}
                 readOnly={polishingIndex === index}
-                className="w-full min-w-0 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base resize-y"
+                className="w-full min-w-0 resize-y rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
                 placeholder="What did you do and achieve in this role?"
               />
               {polishingIndex === index && (
-                <div className="absolute inset-0 flex items-center justify-center gap-2 rounded-lg bg-background/80 backdrop-blur-[1px] text-sm text-foreground/70">
+                <div className="absolute inset-0 flex items-center justify-center gap-2 rounded-2xl bg-white/85 backdrop-blur-[1px] text-sm text-foreground/70">
                   <Loader2 size={16} className="animate-spin" />
                   Polishing your description…
                 </div>
@@ -138,7 +138,7 @@ export function ExperienceStep({
       <button
         type="button"
         onClick={() => append({ company: "", role: "", startDate: "", endDate: "", description: "" })}
-        className="flex items-center gap-1.5 text-sm text-primary font-medium"
+        className="flex items-center gap-1.5 text-sm font-bold text-[#d92335] hover:underline"
       >
         <Plus size={16} /> Add Experience
       </button>

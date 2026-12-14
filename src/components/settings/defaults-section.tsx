@@ -46,7 +46,7 @@ export function DefaultsSection({ defaults }: { defaults: ResumeDefaults }) {
           <ColorPalette value={value.themeColor} onChange={(themeColor) => patch({ themeColor })} />
           <FontPicker value={value.fontFamily} onChange={(fontFamily) => patch({ fontFamily })} />
 
-          <div className="rounded-xl border border-border p-4">
+          <div className="rounded-3xl border border-[#eadfce] bg-[#fffdf8] p-4">
             <p className="text-sm font-medium mb-2">Page length</p>
             <div className="flex gap-2" role="group" aria-label="Default page length">
               {PAGE_TARGETS.map((target) => (
@@ -55,8 +55,8 @@ export function DefaultsSection({ defaults }: { defaults: ResumeDefaults }) {
                   type="button"
                   aria-pressed={value.pageTarget === target.value}
                   onClick={() => patch({ pageTarget: target.value })}
-                  className={`px-3.5 py-1.5 rounded-lg text-sm border transition-colors ${
-                    value.pageTarget === target.value ? "border-primary bg-primary/10 text-primary font-medium" : "border-border hover:bg-muted"
+                  className={`rounded-full px-4 py-2 text-sm font-medium border transition-colors ${
+                    value.pageTarget === target.value ? "border-[#10132e] bg-[#10132e] font-bold text-white" : "border-[#e4d8c3] bg-white hover:bg-[#f3e7d3]"
                   }`}
                 >
                   {target.label}
@@ -65,7 +65,7 @@ export function DefaultsSection({ defaults }: { defaults: ResumeDefaults }) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-border p-4">
+          <div className="rounded-3xl border border-[#eadfce] bg-[#fffdf8] p-4">
             <div className="flex items-center justify-between mb-2">
               <label htmlFor="default-font-scale" className="text-sm font-medium">Font size</label>
               <span className="text-xs text-foreground/60">{Math.round(value.fontScale * 100)}%</span>

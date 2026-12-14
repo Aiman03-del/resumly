@@ -105,7 +105,7 @@ export function DataSection({ email }: { email: string }) {
       <SettingsCard title="Trash" description="Deleted resumes stay in the trash until you empty it. You can restore them from your dashboard.">
         <div className="flex flex-wrap items-center gap-3">
           <p className="text-sm text-foreground/70">{trashCount === null ? "Checking…" : `${trashCount} resume${trashCount === 1 ? "" : "s"} in the trash`}</p>
-          <Link href="/dashboard" className="text-sm text-primary font-medium hover:underline">Open dashboard</Link>
+          <Link href="/dashboard" className="text-sm font-bold text-[#d92335] hover:underline">Open dashboard</Link>
         </div>
         {trashCount ? (
           <div className="mt-4 flex flex-wrap gap-2">
@@ -134,7 +134,7 @@ export function DataSection({ email }: { email: string }) {
             <PasswordInput id="delete-password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" />
           </Field>
           {deleteError && (
-            <div role="alert" className="flex items-start gap-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            <div role="alert" className="flex items-start gap-2 rounded-2xl border border-[#d92335]/25 bg-[#d92335]/5 px-4 py-3 text-sm font-medium text-[#b31b2b]">
               <AlertCircle size={15} className="shrink-0 mt-0.5" />
               <p>{deleteError}</p>
             </div>

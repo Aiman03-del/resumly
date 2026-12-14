@@ -137,7 +137,7 @@ export function ProjectsStep({
 
   return (
     <div className="space-y-5">
-      <h2 className="text-lg sm:text-xl font-semibold">Projects</h2>
+      <h2 className="text-xl font-extrabold tracking-tight text-[#10132e] sm:text-2xl">Projects</h2>
 
       {fields.map((field, index) => {
         const row = liveItems[index];
@@ -147,37 +147,37 @@ export function ProjectsStep({
         const busy = generatingIndex === index || polishingIndex === index;
 
         return (
-          <div key={field.id} className="p-4 rounded-xl border border-border space-y-3 relative">
+          <div key={field.id} className="relative space-y-3 rounded-3xl border border-[#eadfce] bg-[#fffdf8] p-4 sm:p-5">
             <button
               type="button"
               onClick={() => handleRemove(index)}
               disabled={generatingIndex !== null || polishingIndex !== null}
-              className="absolute top-3 right-3 text-foreground/40 hover:text-red-500 disabled:opacity-30 disabled:pointer-events-none"
+              className="absolute top-3 right-3 text-foreground/40 hover:text-[#d92335] disabled:opacity-30 disabled:pointer-events-none"
               aria-label={`Remove project ${row?.name || index + 1}`}
             >
               <Trash2 size={16} />
             </button>
 
             <div>
-              <label className="text-sm font-medium">Project Name</label>
+              <label className="text-sm font-bold text-[#10132e]">Project Name</label>
               <input
                 {...register(`items.${index}.name`)}
-                className="w-full min-w-0 mt-1 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+                className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
                 placeholder="Resumly"
               />
               {errors.items?.[index]?.name && (
-                <p className="text-xs text-red-500 mt-1">{errors.items[index]?.name?.message}</p>
+                <p className="mt-1.5 text-xs font-medium text-[#d92335]">{errors.items[index]?.name?.message}</p>
               )}
             </div>
 
             <div>
               <div className="flex items-center justify-between">
-                <label className="text-sm font-medium">Links</label>
+                <label className="text-sm font-bold text-[#10132e]">Links</label>
                 {links.length < MAX_LINKS && (
                   <button
                     type="button"
                     onClick={() => handleAddLink(index)}
-                    className="flex items-center gap-1 text-xs text-primary font-medium"
+                    className="flex items-center gap-1 text-xs font-bold text-[#d92335] hover:underline"
                   >
                     <Plus size={12} /> Add link
                   </button>
@@ -195,7 +195,7 @@ export function ProjectsStep({
                         value={linkValue ?? ""}
                         onChange={(event) => handleLinkChange(index, linkIndex, event.target.value)}
                         onBlur={() => void trigger(`items.${index}.links`)}
-                        className="w-full min-w-0 pl-8 pr-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base outline-none focus:ring-2 focus:ring-primary/20"
+                        className="w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 py-3 pl-10 pr-4 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
                         placeholder={linkIndex === 0 ? "https://github.com/username/project" : "https://your-live-demo.com"}
                       />
                     </div>
@@ -203,7 +203,7 @@ export function ProjectsStep({
                       <button
                         type="button"
                         onClick={() => handleRemoveLink(index, linkIndex)}
-                        className="shrink-0 px-2 text-foreground/40 hover:text-red-500"
+                        className="shrink-0 px-2 text-foreground/40 hover:text-[#d92335]"
                         aria-label="Remove this link"
                       >
                         <X size={16} />
@@ -214,7 +214,7 @@ export function ProjectsStep({
                         type="button"
                         onClick={() => handleGenerateFromLink(index)}
                         disabled={generatingIndex === index}
-                        className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-accent/10 text-accent border border-accent/30 hover:bg-accent/20 transition-colors text-xs font-medium disabled:opacity-60"
+                        className="w-full sm:w-auto shrink-0 flex items-center justify-center gap-1.5 rounded-full border border-[#f5a623]/50 bg-[#f6e8d2] px-4 py-2 text-xs font-bold text-[#10132e] transition hover:bg-[#f3e7d3] disabled:opacity-60"
                         title="Generate description using AI from these links (links optional)"
                       >
                         {generatingIndex === index ? (
@@ -229,13 +229,13 @@ export function ProjectsStep({
                 ))}
               </div>
               {linksError && (
-                <p className="text-xs text-red-500 mt-1">Enter a valid link (e.g. https://example.com)</p>
+                <p className="mt-1.5 text-xs font-medium text-[#d92335]">Enter a valid link (e.g. https://example.com)</p>
               )}
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-sm font-medium">Description</label>
+                <label className="text-sm font-bold text-[#10132e]">Description</label>
                 {hasDescription && (
                   <PolishButton
                     section="project-description"
@@ -250,11 +250,11 @@ export function ProjectsStep({
                   {...register(`items.${index}.description`)}
                   rows={2}
                   readOnly={busy}
-                  className="w-full min-w-0 px-3 py-2.5 rounded-lg border border-border bg-background text-sm sm:text-base resize-y"
+                  className="w-full min-w-0 resize-y rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
                   placeholder="What does this project do?"
                 />
                 {busy && (
-                  <div className="absolute inset-0 flex items-center justify-center gap-2 rounded-lg bg-background/80 backdrop-blur-[1px] text-sm text-foreground/70">
+                  <div className="absolute inset-0 flex items-center justify-center gap-2 rounded-2xl bg-white/85 backdrop-blur-[1px] text-sm text-foreground/70">
                     <Loader2 size={16} className="animate-spin" />
                     {generatingIndex === index
                       ? "Writing a description from your project…"
@@ -270,7 +270,7 @@ export function ProjectsStep({
       <button
         type="button"
         onClick={() => append({ name: "", description: "", links: [""] })}
-        className="flex items-center gap-1.5 text-sm text-primary font-medium"
+        className="flex items-center gap-1.5 text-sm font-bold text-[#d92335] hover:underline"
       >
         <Plus size={16} /> Add Project
       </button>

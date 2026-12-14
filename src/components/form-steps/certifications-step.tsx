@@ -42,8 +42,8 @@ export function CertificationsStep({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-lg sm:text-xl font-semibold">Certifications</h2>
-        <p className="text-sm text-muted-foreground mt-1">
+        <h2 className="text-xl font-extrabold tracking-tight text-[#10132e] sm:text-2xl">Certifications</h2>
+        <p className="mt-1 text-sm text-slate-500">
           Add professional certifications and credentials.
         </p>
       </div>
@@ -51,71 +51,71 @@ export function CertificationsStep({
       {fields.map((field, index) => (
         <div
           key={field.id}
-          className="relative rounded-xl border border-border p-4 space-y-3"
+          className="relative space-y-3 rounded-3xl border border-[#eadfce] bg-[#fffdf8] p-4 sm:p-5"
         >
           <button
             type="button"
             onClick={() => remove(index)}
-            className="absolute right-3 top-3 text-foreground/40 hover:text-red-500"
+            className="absolute right-3 top-3 text-foreground/40 hover:text-[#d92335]"
             aria-label={`Remove certification ${index + 1}`}
           >
             <Trash2 size={16} />
           </button>
 
           <div>
-            <label className="text-sm font-medium">Certification Name</label>
+            <label className="text-sm font-bold text-[#10132e]">Certification Name</label>
             <input
               {...register(`items.${index}.name`)}
               placeholder="AWS Certified Developer"
-              className="w-full mt-1 px-3 py-2.5 rounded-lg border border-border bg-background"
+              className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
             />
           </div>
 
           <div>
-            <label className="text-sm font-medium">Issuing Organization</label>
+            <label className="text-sm font-bold text-[#10132e]">Issuing Organization</label>
             <input
               {...register(`items.${index}.issuer`)}
               placeholder="Amazon Web Services"
-              className="w-full mt-1 px-3 py-2.5 rounded-lg border border-border bg-background"
+              className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium">Issue Date</label>
+              <label className="text-sm font-bold text-[#10132e]">Issue Date</label>
               <input
                 {...register(`items.${index}.issueDate`)}
                 type="month"
-                className="w-full mt-1 px-3 py-2.5 rounded-lg border border-border bg-background"
+                className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
               />
             </div>
 
             <div>
-              <label className="text-sm font-medium">Expiry Date</label>
+              <label className="text-sm font-bold text-[#10132e]">Expiry Date</label>
               <input
                 {...register(`items.${index}.expiryDate`)}
                 type="month"
-                className="w-full mt-1 px-3 py-2.5 rounded-lg border border-border bg-background"
+                className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-sm font-medium">Credential ID</label>
+            <label className="text-sm font-bold text-[#10132e]">Credential ID</label>
             <input
               {...register(`items.${index}.credentialId`)}
               placeholder="ABC-123456"
-              className="w-full mt-1 px-3 py-2.5 rounded-lg border border-border bg-background"
+              className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
             />
           </div>
 
           <div>
-            <label className="text-sm font-medium">Credential URL</label>
+            <label className="text-sm font-bold text-[#10132e]">Credential URL</label>
             <input
               {...register(`items.${index}.credentialUrl`)}
               type="url"
               placeholder="https://..."
-              className="w-full mt-1 px-3 py-2.5 rounded-lg border border-border bg-background"
+              className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
             />
           </div>
         </div>
@@ -133,7 +133,7 @@ export function CertificationsStep({
             credentialUrl: "",
           })
         }
-        className="flex items-center gap-1.5 text-sm text-primary font-medium"
+        className="flex items-center gap-1.5 text-sm font-bold text-[#d92335] hover:underline"
       >
         <Plus size={16} />
         Add Certification

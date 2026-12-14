@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
 import { Plus } from "lucide-react";
@@ -6,6 +7,11 @@ import { resumeCompletion } from "@/lib/resume-completion";
 import { normalizeOrder } from "@/lib/section-order";
 import { sanitizeResumeUrls, type ResumeData } from "@/types/resume";
 import { versionLabel } from "@/lib/resume-version";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+  robots: { index: false, follow: false },
+};
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -58,18 +64,29 @@ export default async function DashboardPage() {
   });
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-      <div className="flex items-center justify-between gap-3 mb-6 sm:mb-8">
-        <h1 className="text-xl sm:text-2xl font-semibold min-w-0 truncate">Your Resumes</h1>
-        <Link
-          href="/builder/new"
-          className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-primary-fg text-sm font-medium"
-        >
-          <Plus size={15} /> New Resume
-        </Link>
-      </div>
+    <div className="bg-[#f7f1e6] text-[#10132e]">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4 sm:mb-9">
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.12em] text-[#d92335] shadow-sm">
+              <span className="size-2 rounded-full bg-[#d92335]" />
+              YOUR WORKSPACE
+            </span>
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Your resumes</h1>
+            <p className="mt-2 max-w-md text-[15px] leading-6 text-slate-500">
+              Open one to keep editing, or start a fresh version for the next application.
+            </p>
+          </div>
+          <Link
+            href="/builder/new"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#d92335] px-6 py-3.5 text-[15px] font-bold text-white shadow-[0_16px_35px_rgba(217,35,53,0.28)] transition hover:-translate-y-0.5 hover:bg-[#c31e30]"
+          >
+            <Plus size={17} strokeWidth={2.5} /> New resume
+          </Link>
+        </div>
 
-      <DashboardList items={items} />
+        <DashboardList items={items} />
+      </div>
     </div>
   );
 }

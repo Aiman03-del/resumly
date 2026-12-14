@@ -110,11 +110,11 @@ export function SecuritySection({ email }: { email: string }) {
           </Field>
           <Field label="Confirm new password" htmlFor="confirm-password">
             <PasswordInput id="confirm-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} autoComplete="new-password" />
-            {mismatch && <p className="text-xs text-red-600 mt-1">Passwords don&apos;t match.</p>}
+            {mismatch && <p className="mt-1.5 text-xs font-medium text-[#d92335]">Passwords don&apos;t match.</p>}
           </Field>
 
           {passwordError && (
-            <div role="alert" className="flex items-start gap-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            <div role="alert" className="flex items-start gap-2 rounded-2xl border border-[#d92335]/25 bg-[#d92335]/5 px-4 py-3 text-sm font-medium text-[#b31b2b]">
               <AlertCircle size={15} className="shrink-0 mt-0.5" />
               <p>{passwordError}</p>
             </div>

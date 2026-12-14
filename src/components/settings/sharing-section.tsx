@@ -94,7 +94,7 @@ export function SharingSection() {
       {items === null && !error && (
         <p className="flex items-center gap-2 text-sm text-foreground/60"><Loader2 size={15} className="animate-spin" /> Loading…</p>
       )}
-      {error && <p className="text-sm text-red-600">Could not load your shared resumes. Please refresh the page.</p>}
+      {error && <p className="text-sm font-medium text-[#d92335]">Could not load your shared resumes. Please refresh the page.</p>}
       {items && items.length === 0 && (
         <p className="text-sm text-foreground/60">You haven&apos;t shared any resume yet. Open a resume and use the Share button to create a link.</p>
       )}
@@ -103,20 +103,20 @@ export function SharingSection() {
         {items?.map((item) => {
           const busy = busyId === item.id;
           return (
-            <li key={item.id} className="rounded-xl border border-border p-4 space-y-3">
+            <li key={item.id} className="rounded-3xl border border-[#eadfce] bg-[#fffdf8] p-4 space-y-3">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="font-medium text-sm truncate">{versionLabel(item.title ?? "", item.personal_info?.fullName ?? "")}</p>
                 {item.deleted_at && (
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">In trash — link still public</span>
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#f6e8d2] font-bold text-[#9a6a12]">In trash — link still public</span>
                 )}
               </div>
 
               <div className="flex gap-2">
-                <input readOnly value={linkFor(item)} onFocus={(event) => event.currentTarget.select()} aria-label="Public link" className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-border bg-muted/30 text-xs" />
+                <input readOnly value={linkFor(item)} onFocus={(event) => event.currentTarget.select()} aria-label="Public link" className="flex-1 min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-3.5 py-2.5 text-xs outline-none" />
                 <SaveButton variant="outline" onClick={() => void copy(item)} aria-label="Copy link">
                   {copiedId === item.id ? <Check size={14} /> : <Copy size={14} />}
                 </SaveButton>
-                <a href={linkFor(item)} target="_blank" rel="noopener noreferrer" aria-label="Open public page" className="inline-flex items-center px-3 rounded-lg border border-border hover:bg-muted transition-colors">
+                <a href={linkFor(item)} target="_blank" rel="noopener noreferrer" aria-label="Open public page" className="inline-flex items-center px-3 rounded-lg border border-[#e4d8c3] bg-white hover:bg-[#f3e7d3] transition-colors">
                   <ExternalLink size={14} />
                 </a>
               </div>

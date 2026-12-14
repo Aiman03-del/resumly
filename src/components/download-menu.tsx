@@ -103,7 +103,7 @@ export function DownloadMenu({
                 <button
                   type="button"
                   disabled={!!loading}
-                  className="p-2.5 rounded-lg bg-primary text-primary-fg hover:opacity-90 transition-opacity disabled:opacity-60"
+                  className="rounded-full bg-[#d92335] p-2.5 text-white shadow-[0_12px_28px_rgba(217,35,53,0.3)] transition hover:bg-[#c31e30] disabled:opacity-60"
                   aria-label="Download"
                 >
                   {loading ? <Loader2 size={18} className="animate-spin" /> : <Download size={18} />}

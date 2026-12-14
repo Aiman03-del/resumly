@@ -11,7 +11,7 @@ type Usage = { available: boolean; used: Record<string, number>; credits?: numbe
 const PAYMENT_MESSAGES: Record<string, { text: string; tone: string }> = {
   success: { text: "Payment received. Your credits will appear in a moment.", tone: "text-green-700" },
   pending: { text: "We're confirming your payment. Credits appear as soon as it clears.", tone: "text-foreground/70" },
-  fail: { text: "The payment didn't go through. You have not been charged.", tone: "text-red-600" },
+  fail: { text: "The payment didn't go through. You have not been charged.", tone: "text-[#d92335]" },
   cancel: { text: "Payment cancelled.", tone: "text-foreground/70" },
 };
 
@@ -53,13 +53,13 @@ export function UsageSection({ paymentStatus }: { paymentStatus?: string }) {
 
   return (
     <div className="space-y-6">
-      {message && <p className={`rounded-xl border border-border px-4 py-3 text-sm ${message.tone}`}>{message.text}</p>}
+      {message && <p className={`rounded-3xl border border-[#eadfce] bg-[#fffdf8] px-4 py-3 text-sm ${message.tone}`}>{message.text}</p>}
 
       <SettingsCard title="AI usage today" description="Each AI feature has a free daily limit per account. Counters reset every day.">
         {usage === null && (
           <p className="flex items-center gap-2 text-sm text-foreground/60"><Loader2 size={15} className="animate-spin" /> Loading usage…</p>
         )}
-        {usage === "error" && <p className="text-sm text-red-600">Could not load your usage. Please refresh the page.</p>}
+        {usage === "error" && <p className="text-sm font-medium text-[#d92335]">Could not load your usage. Please refresh the page.</p>}
         {usage && usage !== "error" && (
           <>
             {!usage.available && (
@@ -75,7 +75,7 @@ export function UsageSection({ paymentStatus }: { paymentStatus?: string }) {
                   <li key={route}>
                     <div className="flex items-center justify-between text-sm mb-1.5">
                       <span className="font-medium">{AI_FEATURE_LABELS[route]}</span>
-                      <span className={nearLimit ? "text-red-600 font-medium" : "text-foreground/60"}>{used} / {limit}</span>
+                      <span className={nearLimit ? "font-bold text-[#d92335]" : "text-foreground/60"}>{used} / {limit}</span>
                     </div>
                     <div
                       role="progressbar"
@@ -83,9 +83,9 @@ export function UsageSection({ paymentStatus }: { paymentStatus?: string }) {
                       aria-valuemin={0}
                       aria-valuemax={limit}
                       aria-valuenow={used}
-                      className="h-2 rounded-full bg-neutral-200 overflow-hidden"
+                      className="h-2 rounded-full bg-[#f3e7d3] overflow-hidden"
                     >
-                      <div className={`h-full rounded-full transition-all ${nearLimit ? "bg-red-500" : "bg-primary"}`} style={{ width: `${percent}%` }} />
+                      <div className={`h-full rounded-full transition-all ${nearLimit ? "bg-[#d92335]" : "bg-[#f5a623]"}`} style={{ width: `${percent}%` }} />
                     </div>
                   </li>
                 );
@@ -99,8 +99,8 @@ export function UsageSection({ paymentStatus }: { paymentStatus?: string }) {
         title="AI credits"
         description="When you use up a free daily limit, each extra AI request uses 1 credit. Credits never expire."
       >
-        <div className="mb-6 flex items-center gap-4 rounded-xl bg-muted px-5 py-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+        <div className="mb-6 flex items-center gap-4 rounded-3xl bg-[#f3e7d3] px-5 py-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f6e8d2] text-[#d92335]">
             <Coins size={22} />
           </span>
           <div>

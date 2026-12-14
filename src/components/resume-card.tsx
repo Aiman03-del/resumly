@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 const iconButton =
-  "p-1.5 rounded-lg bg-white shadow-md border border-border text-foreground/60 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary";
+  "cursor-pointer rounded-full border border-[#eadfce] bg-white p-2 text-slate-500 shadow-md transition hover:text-[#10132e] focus-visible:outline-2 focus-visible:outline-[#d92335]";
 
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "Something went wrong.";
@@ -112,14 +112,14 @@ export function ResumeCard({
   }
 
   return (
-    <div className="group relative min-w-0 p-4 sm:p-5 rounded-xl border border-border hover:border-primary transition-colors">
+    <div className="group relative min-w-0 rounded-[28px] border border-[#eadfce] bg-white p-4 shadow-[0_18px_45px_rgba(16,19,46,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_26px_55px_rgba(16,19,46,0.12)] sm:p-5">
       <div className="absolute top-3 right-3 z-10 flex gap-1.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity">
         {!trashed && (
           <>
             <button
               type="button"
               onClick={() => setRenameOpen(true)}
-              className={`${iconButton} hover:bg-muted`}
+              className={`${iconButton} hover:bg-[#f3e7d3]`}
               aria-label={`Rename ${displayName}`}
               title="Rename"
             >
@@ -128,7 +128,7 @@ export function ResumeCard({
             <button
               type="button"
               onClick={() => setDuplicateOpen(true)}
-              className={`${iconButton} hover:bg-muted`}
+              className={`${iconButton} hover:bg-[#f3e7d3]`}
               aria-label={`Save ${displayName} as a new version`}
               title="Save as new version"
             >
@@ -137,7 +137,7 @@ export function ResumeCard({
             <button
               type="button"
               onClick={() => setTrashed(true)}
-              className={`${iconButton} hover:bg-red-50 hover:text-red-600 hover:border-red-200 focus-visible:outline-red-600`}
+              className={`${iconButton} hover:border-[#d92335]/30 hover:bg-[#d92335]/5 hover:text-[#d92335] focus-visible:outline-[#d92335]`}
               aria-label={`Move ${displayName} to trash`}
               title="Move to trash"
             >
@@ -150,7 +150,7 @@ export function ResumeCard({
             <button
               type="button"
               onClick={() => setTrashed(false)}
-              className={`${iconButton} hover:bg-muted`}
+              className={`${iconButton} hover:bg-[#f3e7d3]`}
               aria-label={`Restore ${displayName}`}
               title="Restore"
             >
@@ -161,7 +161,7 @@ export function ResumeCard({
                 render={
                   <button
                     type="button"
-                    className={`${iconButton} hover:bg-red-50 hover:text-red-600 hover:border-red-200 focus-visible:outline-red-600`}
+                    className={`${iconButton} hover:border-[#d92335]/30 hover:bg-[#d92335]/5 hover:text-[#d92335] focus-visible:outline-[#d92335]`}
                     aria-label={`Delete ${displayName} forever`}
                     title="Delete forever"
                   >
@@ -181,7 +181,7 @@ export function ResumeCard({
                   <AlertDialogAction
                     onClick={handleDelete}
                     disabled={deleting}
-                    className="bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600"
+                    className="bg-[#d92335] text-white hover:bg-[#c31e30] focus-visible:ring-[#d92335]"
                   >
                     {deleting ? <Loader2 size={14} className="animate-spin" /> : "Delete"}
                   </AlertDialogAction>
@@ -192,15 +192,15 @@ export function ResumeCard({
         )}
       </div>
 
-      <Link href={`/preview/${id}`} className="block focus-visible:outline-2 focus-visible:outline-primary">
-        <div className="h-44 overflow-hidden rounded-lg border border-border bg-neutral-100 mb-3 pointer-events-none">
+      <Link href={`/preview/${id}`} className="block rounded-3xl focus-visible:outline-2 focus-visible:outline-[#d92335]">
+        <div className="pointer-events-none mb-4 h-44 overflow-hidden rounded-2xl border border-[#eadfce] bg-[#f7f1e6]">
           <ScaledPreview>
             <ResumeRenderer templateId={templateId} data={data} accentColor={accentColor} />
           </ScaledPreview>
         </div>
-        <p className="font-medium truncate pr-10">{displayName}</p>
-        {subtitle && <p className="text-xs text-foreground/60 truncate mt-0.5">{subtitle}</p>}
-        <p className="text-xs text-foreground/50 mt-1">Last edited {updatedAt}</p>
+        <p className="truncate pr-10 font-extrabold tracking-tight text-[#10132e]">{displayName}</p>
+        {subtitle && <p className="mt-0.5 truncate text-xs font-medium text-slate-500">{subtitle}</p>}
+        <p className="mt-1 text-xs text-slate-400">Last edited {updatedAt}</p>
         <div className="mt-2.5 flex items-center gap-2" title={`${completion}% complete`}>
           <div
             role="progressbar"
@@ -208,14 +208,14 @@ export function ResumeCard({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-label="Resume completion"
-            className="h-1.5 flex-1 rounded-full bg-muted overflow-hidden"
+            className="h-2 flex-1 overflow-hidden rounded-full bg-[#f3e7d3]"
           >
             <div
-              className={`h-full rounded-full ${completion === 100 ? "bg-green-500" : "bg-primary"}`}
+              className={`h-full rounded-full ${completion === 100 ? "bg-[#079669]" : "bg-[#d92335]"}`}
               style={{ width: `${completion}%` }}
             />
           </div>
-          <span className="text-[11px] tabular-nums text-foreground/50">{completion}%</span>
+          <span className="text-[11px] font-bold tabular-nums text-slate-500">{completion}%</span>
         </div>
       </Link>
 

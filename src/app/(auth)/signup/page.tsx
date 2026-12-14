@@ -3,12 +3,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-import { AlertCircle, Loader2 } from "lucide-react";
+import { AlertCircle, Loader2, MailCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { PasswordInput } from "@/components/password-input";
 import { PasswordStrengthMeter } from "@/components/password-strength-meter";
 import { toast } from "sonner";
+import {
+  AuthDivider,
+  AuthShell,
+  GoogleButton,
+  authErrorClass,
+  authInputClass,
+  authLabelClass,
+  authSubmitClass,
+} from "../auth-ui";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -58,80 +66,92 @@ export default function SignupPage() {
 
   if (checkEmail) {
     return (
-      <div className="min-h-[calc(100vh-64px)] flex items-center justify-center px-6 text-center">
-        <div className="max-w-sm">
-          <h1 className="text-2xl font-semibold mb-2">Check your email</h1>
-          <p className="text-foreground/60 text-sm">
-            We sent a confirmation link to <span className="font-medium">{email}</span>. Click it to activate your account.
+      <AuthShell
+        eyebrow="ALMOST THERE"
+        title="Check your email"
+        subtitle="One click in that email and your account is ready."
+        footer={
+          <>
+            Already confirmed?{" "}
+            <Link href="/login" className="font-bold text-[#d92335] hover:underline">
+              Log in
+            </Link>
+          </>
+        }
+      >
+        <div className="flex flex-col items-center rounded-3xl bg-[#f7f1e6] px-5 py-7 text-center">
+          <span className="flex size-14 items-center justify-center rounded-2xl bg-[#f5a623] text-white">
+            <MailCheck size={26} />
+          </span>
+          <p className="mt-4 text-[15px] leading-6 text-slate-600">
+            We sent a confirmation link to{" "}
+            <span className="font-bold break-all text-[#10132e]">{email}</span>. Click it to
+            activate your account.
           </p>
         </div>
-      </div>
+      </AuthShell>
     );
   }
 
   return (
-    <div className="min-h-[calc(100vh-64px)] flex items-center justify-center px-6">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-sm"
-      >
-        <h1 className="text-2xl font-semibold mb-1">Create your account</h1>
-        <p className="text-foreground/60 text-sm mb-6">Start building a resume that gets you hired.</p>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="email" className="text-sm font-medium">Email</label>
-            <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              required
-              className="w-full mt-1 px-3 py-2 rounded-lg border border-border bg-background"
-              placeholder="you@example.com"
-            />
-          </div>
-          <div>
-            <label htmlFor="password" className="text-sm font-medium">Password</label>
-            <PasswordInput
-              id="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              required
-              autoComplete="new-password"
-              placeholder="Create a password"
-            />
-            <PasswordStrengthMeter password={password} />
-            <p className="mt-1.5 text-xs text-foreground/50">
-              At least 6 characters. The checklist is only a suggestion — it is not required.
-            </p>
-          </div>
-
-          {error && (
-            <div role="alert" className="flex items-start gap-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
-              <AlertCircle size={15} className="shrink-0 mt-0.5" />
-              <p>{error}</p>
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-primary text-primary-fg font-medium disabled:opacity-60"
-          >
-            {loading && <Loader2 size={16} className="animate-spin" />}
-            {loading ? "Creating account..." : "Sign Up"}
-          </button>
-        </form>
-
-        <p className="text-sm text-foreground/60 mt-5 text-center">
+    <AuthShell
+      eyebrow="FREE TO START"
+      title="Create your account"
+      subtitle="Start building a resume that gets you hired — no credit card needed."
+      footer={
+        <>
           Already have an account?{" "}
-          <Link href="/login" className="text-primary font-medium">
+          <Link href="/login" className="font-bold text-[#d92335] hover:underline">
             Log in
           </Link>
-        </p>
-      </motion.div>
-    </div>
+        </>
+      }
+    >
+      <GoogleButton disabled={loading} />
+      <AuthDivider />
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label htmlFor="email" className={authLabelClass}>Email</label>
+          <input
+            id="email"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            required
+            autoComplete="email"
+            className={authInputClass}
+            placeholder="you@example.com"
+          />
+        </div>
+        <div>
+          <label htmlFor="password" className={authLabelClass}>Password</label>
+          <PasswordInput
+            id="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            required
+            autoComplete="new-password"
+            placeholder="Create a password"
+          />
+          <PasswordStrengthMeter password={password} />
+          <p className="mt-1.5 text-xs text-slate-500">
+            At least 6 characters. The checklist is only a suggestion — it is not required.
+          </p>
+        </div>
+
+        {error && (
+          <div role="alert" className={authErrorClass}>
+            <AlertCircle size={16} className="mt-0.5 shrink-0" />
+            <p>{error}</p>
+          </div>
+        )}
+
+        <button type="submit" disabled={loading} className={authSubmitClass}>
+          {loading && <Loader2 size={17} className="animate-spin" />}
+          {loading ? "Creating account..." : "Sign up free"}
+        </button>
+      </form>
+    </AuthShell>
   );
 }

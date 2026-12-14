@@ -15,7 +15,7 @@ import { AdditionalSectionStep } from "@/components/form-steps/additional-sectio
 import { SummaryStep } from "@/components/form-steps/summary-step";
 import { Loader2, Check, ChevronLeft, ChevronRight, Redo2, Undo2 } from "lucide-react";
 import { toast } from "sonner";
-import { SplashLoader } from "@/components/splash-screen";
+import { Logo } from "@/components/logo";
 import type { ResumeData } from "@/types/resume";
 import { DesktopPreview, MobilePreview } from "@/components/builder/live-preview";
 import { normalizeOrder, type SectionKey } from "@/lib/section-order";
@@ -87,7 +87,14 @@ const stepLabels: Record<(typeof steps)[number], string> = {
     };
   }
 
-export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: string }) {
+export function ResumeBuilderForm({
+  initialResumeId,
+  initialTemplateId,
+}: {
+  initialResumeId?: string;
+  /** Template chosen on the templates page (/builder/new?template=<id>). */
+  initialTemplateId?: string;
+}) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
 
@@ -98,6 +105,9 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
   const [loading, setLoading] = useState(!!initialResumeId);
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [personalInfoValid, setPersonalInfoValid] = useState(false);
+  // Required-field errors stay hidden until a field is touched, or the user
+  // tries to move past the personal step with it still incomplete.
+  const [personalAttempted, setPersonalAttempted] = useState(false);
   const [navigating, setNavigating] = useState(false);
   const [appearance, setAppearance] = useState<{
     templateId: string;
@@ -105,7 +115,7 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
     fontFamily: string;
     sectionOrder: SectionKey[];
   }>({
-    templateId: "modern",
+    templateId: initialTemplateId ?? "modern",
     fontFamily: DEFAULT_RESUME_FONT,
     sectionOrder: normalizeOrder(),
   });
@@ -242,7 +252,7 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
       setResumeData(next);
       setAppearance((current) => ({
         ...current,
-        templateId: seed.templateId,
+        templateId: initialTemplateId ?? seed.templateId,
         themeColor: seed.themeColor ?? undefined,
         fontFamily: seed.personalInfo.fontFamily,
       }));
@@ -251,7 +261,7 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
     return () => {
       cancelled = true;
     };
-  }, [initialResumeId, supabase]);
+  }, [initialResumeId, initialTemplateId, supabase]);
 
   const ensureResumeExists = useCallback(async (): Promise<string | null> => {
     if (resumeIdRef.current) return resumeIdRef.current;
@@ -269,7 +279,11 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
     const base = { user_id: user.id, title: "Untitled Resume" };
     let { data, error } = await supabase
       .from("resumes")
-      .insert({ ...base, ...newResumeStyle(user.user_metadata) })
+      .insert({
+        ...base,
+        ...newResumeStyle(user.user_metadata),
+        ...(initialTemplateId && { template_id: initialTemplateId }),
+      })
       .select()
       .single();
 
@@ -285,7 +299,7 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
     resumeIdRef.current = data.id;
     window.history.replaceState(null, "", `/builder/${data.id}`);
     return data.id;
-  }, [router, supabase]);
+  }, [initialTemplateId, router, supabase]);
 
   const flushSave = useCallback(async () => {
     if (saveTimeout.current) clearTimeout(saveTimeout.current);
@@ -507,19 +521,50 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
     };
   }, []);
 
-  if (loading) return <SplashLoader />;
+  if (loading) {
+    return (
+      <div
+        role="status"
+        aria-label="Loading your resume"
+        className="flex min-h-[50vh] flex-col items-center justify-center gap-3 bg-[#f7f1e6]"
+      >
+        <Logo size={52} />
+        <Loader2 size={20} className="animate-spin text-[#d92335]" />
+        <p className="text-sm font-medium text-slate-500">Loading your resume...</p>
+      </div>
+    );
+  }
 
   return (
-    <div className="w-full max-w-7xl mx-auto py-6 sm:py-10 px-4 sm:px-6">
-      <div className="w-full max-w-sm mx-auto flex items-center gap-2 mb-6 sm:mb-8">
+    <div className="bg-[#f7f1e6] text-[#10132e]">
+      <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-7">
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.12em] text-[#d92335] shadow-sm">
+              <span className="size-2 rounded-full bg-[#d92335]" />
+              RESUME BUILDER
+            </span>
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+              {initialResumeId ? "Edit your resume" : "Build your resume"}
+            </h1>
+          </div>
+          <p className="shrink-0 rounded-full bg-[#f3e7d3] px-3.5 py-1.5 text-xs font-extrabold text-[#10132e]">
+            Step {stepIndex + 1} of {steps.length} · {stepLabels[currentStep]}
+          </p>
+        </div>
+
+        <div className="mx-auto mb-6 flex w-full max-w-xl items-center gap-3 sm:mb-8">
         <div className="flex gap-1 flex-1">
           {steps.map((step, index) => (
             <button
               key={step}
               type="button"
               onClick={() => {
+                if (!personalInfoValid && index > 0) {
+                  setPersonalAttempted(true);
+                  return;
+                }
                 if (
-                  (!personalInfoValid && index > 0) ||
                   (!skillsValid && index > steps.indexOf("skills")) ||
                   (!projectsValid && index > steps.indexOf("projects"))
                 ) return;
@@ -529,8 +574,8 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
               aria-label={`Go to ${stepLabels[step]}`}
               aria-current={index === stepIndex ? "step" : undefined}
             >
-              <div className={`h-1 rounded-full transition-colors ${index <= stepIndex ? "bg-primary" : "bg-muted group-hover:bg-primary/40"}`} />
-              <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-2 whitespace-nowrap rounded-md bg-foreground text-background text-xs px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity z-10 hidden sm:block">
+              <div className={`h-1.5 rounded-full transition-colors ${index < stepIndex ? "bg-[#f5a623]" : index === stepIndex ? "bg-[#d92335]" : "bg-[#e4d8c3] group-hover:bg-[#d92335]/40"}`} />
+              <span className="pointer-events-none absolute left-1/2 top-full z-10 mt-2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-[#10132e] px-2.5 py-1 text-xs font-bold text-white opacity-0 transition-opacity group-hover:opacity-100 sm:block">
                 {stepLabels[step]}
               </span>
             </button>
@@ -540,7 +585,7 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
           <button
             type="button"
             onClick={() => goToStep(Math.min(steps.length - 1, stepIndex + 1))}
-            className="shrink-0 px-4 py-1.5 rounded-full bg-primary text-primary-fg text-xs font-medium hover:opacity-90 transition-opacity"
+            className="shrink-0 rounded-full border border-[#e4d8c3] bg-white px-4 py-2 text-xs font-bold text-[#10132e] shadow-sm transition hover:bg-[#f3e7d3]"
           >
             Skip
           </button>
@@ -550,21 +595,21 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
       {pendingDraft && (
         <div
           role="alert"
-          className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"
+          className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-3xl border border-[#f5a623]/50 bg-[#f6e8d2] px-4 py-3 text-sm font-medium text-[#10132e]"
         >
           <span>We found unsaved changes from {new Date(pendingDraft.savedAt).toLocaleString()}.</span>
           <span className="flex gap-2">
             <button
               type="button"
               onClick={restoreDraft}
-              className="rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-fg"
+              className="rounded-full bg-[#10132e] px-4 py-1.5 text-xs font-bold text-white"
             >
               Restore
             </button>
             <button
               type="button"
               onClick={discardDraft}
-              className="rounded-full border border-amber-400 px-3 py-1 text-xs font-medium"
+              className="rounded-full border border-[#e4d8c3] bg-white px-4 py-1.5 text-xs font-bold text-[#10132e]"
             >
               Discard
             </button>
@@ -578,7 +623,7 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
             type="button"
             onClick={undo}
             disabled={!historyFlags.canUndo}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-muted disabled:cursor-not-allowed disabled:opacity-30 sm:h-8 sm:w-8"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e4d8c3] bg-white text-[#10132e] shadow-sm transition hover:bg-[#f3e7d3] disabled:cursor-not-allowed disabled:opacity-30 sm:h-8 sm:w-8"
             aria-label="Undo"
             title="Undo (Ctrl+Z)"
           >
@@ -588,7 +633,7 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
             type="button"
             onClick={redo}
             disabled={!historyFlags.canRedo}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-muted disabled:cursor-not-allowed disabled:opacity-30 sm:h-8 sm:w-8"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e4d8c3] bg-white text-[#10132e] shadow-sm transition hover:bg-[#f3e7d3] disabled:cursor-not-allowed disabled:opacity-30 sm:h-8 sm:w-8"
             aria-label="Redo"
             title="Redo (Ctrl+Shift+Z)"
           >
@@ -604,9 +649,9 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 4 }}
                 transition={{ duration: 0.15 }}
-                className="inline-flex items-center gap-1.5 text-xs text-foreground/40"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-foreground/40 animate-pulse" />
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#f5a623]" />
                 Saving...
               </motion.span>
             )}
@@ -617,7 +662,7 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 4 }}
                 transition={{ duration: 0.15 }}
-                className="inline-flex items-center gap-1 text-xs text-green-600"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#079669]"
               >
                 <Check size={12} /> Saved
               </motion.span>
@@ -629,9 +674,9 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 4 }}
                 transition={{ duration: 0.15 }}
-                className="inline-flex items-center gap-1.5 text-xs text-amber-600"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9a6a12]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#f5a623]" />
                 Not saved yet — kept on this device
               </motion.span>
             )}
@@ -643,7 +688,7 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
       {((currentStep === "skills" && !skillsValid) ||
         (currentStep === "projects" && !projectsValid) ||
         (currentStep === "summary" && !summaryValid)) && (
-        <p className="text-xs text-amber-600 text-center mb-4">
+        <p className="mx-auto mb-4 w-fit rounded-full bg-[#f6e8d2] px-4 py-2 text-center text-xs font-bold text-[#9a6a12]">
           {currentStep === "skills" && "Add at least one skill to continue."}
           {currentStep === "projects" && "Add at least one project to continue."}
           {currentStep === "summary" && "Write a short summary to continue."}
@@ -651,19 +696,19 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
       )}
 
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_420px] xl:grid-cols-[minmax(0,1fr)_480px]">
-      <div className="flex items-center gap-2 sm:gap-6 lg:gap-6">
+      <div className="flex items-center gap-1.5 sm:gap-6">
         <button
           type="button"
           onClick={() => goToStep(Math.max(0, stepIndex - 1))}
           disabled={stepIndex === 0}
-          className="shrink-0 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full border border-border disabled:opacity-30 disabled:cursor-not-allowed hover:bg-muted transition-colors"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#e4d8c3] bg-white text-[#10132e] shadow-md transition hover:bg-[#f3e7d3] disabled:cursor-not-allowed disabled:opacity-30 sm:h-12 sm:w-12"
           aria-label="Previous step"
           title="Previous"
         >
           <ChevronLeft size={20} />
         </button>
 
-        <div className="flex-1 max-w-2xl mx-auto min-w-0">
+        <div className="mx-auto min-w-0 max-w-2xl flex-1 rounded-[28px] border border-[#eadfce] bg-white p-4 shadow-[0_20px_50px_rgba(16,19,46,0.07)] sm:p-7">
           <AnimatePresence mode="wait">
             <motion.div
               key={`${currentStep}-${formVersion}`}
@@ -683,6 +728,7 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
                     hideContact: resumeData.personalInfo?.hideContact,
                   })}
                   onValidityChange={setPersonalInfoValid}
+                  showErrors={personalAttempted}
                 />
               )}
               {currentStep === "experience" && (
@@ -767,7 +813,7 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
             type="button"
             onClick={handleFinish}
             disabled={navigating || !summaryValid}
-            className="shrink-0 p-3 rounded-full bg-primary text-primary-fg disabled:opacity-60 hover:opacity-90 transition-opacity"
+            className="shrink-0 rounded-full bg-[#d92335] p-3 text-white shadow-[0_14px_30px_rgba(217,35,53,0.3)] transition hover:bg-[#c31e30] disabled:cursor-not-allowed disabled:opacity-50"
             aria-label="Choose template"
             title="Choose Template"
           >
@@ -776,13 +822,21 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
         ) : (
           <button
             type="button"
-            onClick={() => goToStep(Math.min(steps.length - 1, stepIndex + 1))}
+            onClick={() => {
+              if (currentStep === "personal" && !personalInfoValid) {
+                setPersonalAttempted(true);
+                return;
+              }
+              void goToStep(Math.min(steps.length - 1, stepIndex + 1));
+            }}
             disabled={
-              (currentStep === "personal" && !personalInfoValid) ||
               (currentStep === "skills" && !skillsValid) ||
               (currentStep === "projects" && !projectsValid)
             }
-            className="shrink-0 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-primary text-primary-fg disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity"
+            aria-disabled={currentStep === "personal" && !personalInfoValid}
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#d92335] text-white shadow-[0_14px_30px_rgba(217,35,53,0.3)] transition hover:bg-[#c31e30] disabled:cursor-not-allowed disabled:opacity-40 sm:h-12 sm:w-12 ${
+              currentStep === "personal" && !personalInfoValid ? "opacity-50" : ""
+            }`}
             aria-label="Next step"
             title="Next"
           >
@@ -794,7 +848,8 @@ export function ResumeBuilderForm({ initialResumeId }: { initialResumeId?: strin
       <DesktopPreview data={previewData} templateId={appearance.templateId} />
       </div>
 
-      <MobilePreview data={previewData} templateId={appearance.templateId} />
+        <MobilePreview data={previewData} templateId={appearance.templateId} />
+      </div>
     </div>
   );
 }

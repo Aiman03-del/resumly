@@ -5,7 +5,7 @@ import { parseUserSettings } from "@/lib/user-settings";
 import { SettingsView } from "@/components/settings/settings-view";
 
 export const metadata: Metadata = {
-  title: "Settings | Resumly",
+  title: "Settings",
   robots: { index: false, follow: false },
 };
 

@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/site-config";
  * link is discoverable, not a sitemap.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/about", "/pricing", "/features", "/templates"];
+  const routes = ["", "/about", "/pricing", "/features", "/templates", "/ats-checker", "/privacy", "/terms"];
 
   return routes.map((route) => ({
     url: `${SITE_URL}${route}`,

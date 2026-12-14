@@ -8,7 +8,6 @@ import { FontPicker } from "@/components/font-picker";
 import { SectionOrderList } from "@/components/section-order-list";
 import { SectionDndProvider } from "@/components/sortable-section";
 import { ResumeRenderer } from "@/components/templates";
-import { SplashLoader } from "@/components/splash-screen";
 import type { ResumeData } from "@/types/resume";
 import { normalizeOrder, type SectionKey } from "@/lib/section-order";
 import { isHexColor, themeStyle } from "@/lib/theme";
@@ -114,7 +113,7 @@ export default function TemplateSelectPage() {
     router.push(`/preview/${resumeId}`);
   }
 
-  if (loading || !resumeData) return <SplashLoader />;
+  if (loading || !resumeData) return (<div className="flex min-h-[50vh] items-center justify-center" role="status" aria-label="Loading"><span className="size-6 animate-spin rounded-full border-2 border-[#10132e]/20 border-t-[#d92335]" /></div>);
 
   const previewData: ResumeData = {
     ...resumeData,

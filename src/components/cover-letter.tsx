@@ -19,7 +19,7 @@ const subscribeNoop = () => () => {};
 
 function ErrorNote({ message }: { message: string }) {
   return (
-    <div className="flex items-start gap-2 text-sm text-red-600 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2">
+    <div className="flex items-start gap-2 rounded-2xl border border-[#d92335]/25 bg-[#d92335]/5 px-4 py-3 text-sm font-medium text-[#b31b2b]">
       <AlertCircle size={15} className="shrink-0 mt-0.5" />
       <p>{message}</p>
     </div>
@@ -92,7 +92,7 @@ export function CoverLetter({ data }: { data: ResumeData }) {
     <>
       <Tooltip>
         <TooltipTrigger
-          render={<button type="button" onClick={() => setOpen(true)} aria-label="Cover letter" className="p-2 sm:p-2.5 rounded-lg bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20 transition-colors" />}
+          render={<button type="button" onClick={() => setOpen(true)} aria-label="Cover letter" className="rounded-full border border-[#d92335]/30 bg-[#d92335]/5 p-2.5 text-[#d92335] shadow-sm transition hover:bg-[#d92335]/10" />}
         >
           <FileText size={16} />
         </TooltipTrigger>
@@ -103,10 +103,10 @@ export function CoverLetter({ data }: { data: ResumeData }) {
         <AnimatePresence>
           {open && (
             <motion.div key="cover-letter-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} className="no-print fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
-              <motion.div initial={{ opacity: 0, scale: 0.96, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 10 }} transition={{ duration: 0.2 }} onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-label="Cover letter" className="bg-background rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col">
-                <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
-                  <span className="flex items-center gap-2 font-medium"><FileText size={16} className="text-primary" /> Cover letter</span>
-                  <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="text-foreground/50 hover:text-foreground"><X size={18} /></button>
+              <motion.div initial={{ opacity: 0, scale: 0.96, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 10 }} transition={{ duration: 0.2 }} onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-label="Cover letter" className="rounded-[28px] bg-white text-[#10132e] shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col">
+                <div className="flex items-center justify-between px-5 py-4 shrink-0 border-b border-[#eadfce]">
+                  <span className="flex items-center gap-2 font-medium"><FileText size={16} className="text-[#d92335]" /> Cover letter</span>
+                  <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="rounded-full p-1 text-slate-400 transition hover:bg-[#f3e7d3] hover:text-[#10132e]"><X size={18} /></button>
                 </div>
 
                 <div className="overflow-y-auto p-5">
@@ -152,7 +152,7 @@ export function CoverLetter({ data }: { data: ResumeData }) {
                   <div className="px-5 py-3 border-t border-border shrink-0 flex items-center justify-between gap-3">
                     <button type="button" onClick={() => { setError(null); setStep("form"); }} className="flex items-center gap-1.5 text-xs font-medium text-foreground/60 hover:text-foreground transition-colors"><ArrowLeft size={13} /> Change job or tone</button>
                     <div className="flex items-center gap-2">
-                      <button type="button" onClick={() => void generate()} disabled={loading} className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border border-border hover:bg-muted transition-colors disabled:opacity-50"><RefreshCw size={12} /> Regenerate</button>
+                      <button type="button" onClick={() => void generate()} disabled={loading} className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border border-[#e4d8c3] bg-white transition hover:bg-[#f3e7d3] disabled:opacity-50"><RefreshCw size={12} /> Regenerate</button>
                       <button type="button" onClick={() => void copyLetter()} disabled={loading || !letter.trim()} className="flex items-center gap-1.5 text-xs font-medium px-3.5 py-1.5 rounded-full bg-primary text-primary-fg hover:opacity-90 transition-opacity disabled:opacity-50">{copied ? <Check size={12} /> : <Copy size={12} />}{copied ? "Copied" : "Copy"}</button>
                     </div>
                   </div>

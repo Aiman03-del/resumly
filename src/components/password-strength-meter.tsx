@@ -5,8 +5,8 @@ import { getPasswordStrength, type StrengthLevel } from "@/lib/password-strength
 
 const BAR_COLOR: Record<StrengthLevel, string> = {
   empty: "bg-transparent",
-  weak: "bg-red-500",
-  fair: "bg-orange-500",
+  weak: "bg-[#d92335]",
+  fair: "bg-[#f5a623]",
   good: "bg-yellow-500",
   strong: "bg-green-500",
 };
@@ -31,7 +31,7 @@ export function PasswordStrengthMeter({ password }: { password: string }) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={strength.percent}
-          className="h-1.5 flex-1 rounded-full bg-neutral-200 overflow-hidden"
+          className="h-1.5 flex-1 rounded-full bg-[#f3e7d3] overflow-hidden"
         >
           <div
             className={`h-full rounded-full transition-all duration-300 ${BAR_COLOR[strength.level]}`}

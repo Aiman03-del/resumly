@@ -8,7 +8,6 @@ import {
   Download,
   LayoutTemplate,
   Sparkles,
-  Star,
   Target,
   WandSparkles,
 } from "lucide-react";
@@ -130,21 +129,23 @@ function ResumeCard() {
       <motion.div
         animate={reduce ? undefined : { y: [0, -9, 0] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-        className="relative z-10 -mt-10 ml-2 flex w-fit items-center gap-3 rounded-3xl bg-white p-4 shadow-[0_24px_55px_rgba(16,19,46,0.2)] sm:absolute sm:-left-10 sm:bottom-24 sm:ml-0 sm:mt-0 sm:p-5"
+        className="relative z-10 -mt-10 ml-2 w-fit sm:absolute sm:-left-10 sm:bottom-24 sm:ml-0 sm:mt-0"
       >
-        <div className="relative flex size-[68px] items-center justify-center rounded-full bg-[conic-gradient(#079669_0_94%,#e8e2d5_94%_100%)] sm:size-[76px]">
-          <div className="flex size-[54px] flex-col items-center justify-center rounded-full bg-white sm:size-[60px]">
-            <span className="text-xl font-extrabold leading-none text-[#10132e]">94</span>
-            <span className="text-[9px] text-slate-400">/100</span>
+        <Link
+          href="/ats-checker"
+          className="flex items-center gap-3 rounded-3xl bg-white p-4 shadow-[0_24px_55px_rgba(16,19,46,0.2)] transition hover:-translate-y-0.5 sm:p-5"
+        >
+          <div className="flex size-[68px] items-center justify-center rounded-full bg-[#f3e7d3] text-[#10132e] sm:size-[76px]">
+            <Target size={30} />
           </div>
-        </div>
-        <div>
-          <p className="text-[10px] font-bold tracking-[0.12em] text-slate-400">ATS SCORE</p>
-          <p className="mt-0.5 font-extrabold text-[#10132e]">Parse check</p>
-          <p className="mt-0.5 flex items-center gap-1 text-sm font-bold text-[#079669]">
-            <Check size={15} strokeWidth={3} /> Passed
-          </p>
-        </div>
+          <div>
+            <p className="text-[10px] font-bold tracking-[0.12em] text-slate-400">ATS CHECKER</p>
+            <p className="mt-0.5 font-extrabold text-[#10132e]">Score your resume</p>
+            <p className="mt-0.5 flex items-center gap-1 text-sm font-bold text-[#079669]">
+              <Check size={15} strokeWidth={3} /> Free, no sign-up
+            </p>
+          </div>
+        </Link>
       </motion.div>
 
       <motion.div
@@ -217,9 +218,9 @@ export function HomeV2() {
                 </span>
               </h1>
               <p className="mt-8 max-w-[560px] text-lg leading-8 text-slate-500">
-                Designer templates, AI-polished bullets and a real ATS check —
-                everything you need to turn experience into interviews, in under
-                five minutes.
+                Designer templates, AI-polished bullets and a free ATS check —
+                everything you need to turn experience into a resume you can
+                send with confidence.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
@@ -238,39 +239,26 @@ export function HomeV2() {
                 </Link>
               </div>
 
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <div className="flex -space-x-2.5">
-                  {[
-                    ["AS", RED],
-                    ["MR", NAVY],
-                    ["JT", "#f5a623"],
-                    ["SK", "#07838a"],
-                    ["+", "#7c3aed"],
-                  ].map(([label, color]) => (
-                    <span
-                      key={label}
-                      className="flex size-10 items-center justify-center rounded-full border-2 border-[#f7f1e6] text-[11px] font-extrabold text-white"
-                      style={{ backgroundColor: color }}
+              <ul className="mt-9 flex flex-wrap gap-2.5">
+                {[
+                  { icon: LayoutTemplate, label: "10 ATS-friendly templates", href: "/templates" },
+                  { icon: Target, label: "Free ATS checker", href: "/ats-checker" },
+                  { icon: WandSparkles, label: "AI bullet polish", href: "#features" },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-[#10132e] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                     >
-                      {label}
-                    </span>
-                  ))}
-                </div>
-                <div>
-                  <p className="flex items-center gap-1 font-extrabold text-[#f5a623]">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} size={16} fill="currentColor" strokeWidth={0} />
-                    ))}
-                    <span className="ml-1">4.9/5</span>
-                  </p>
-                  <p className="mt-0.5 text-sm text-slate-500">
-                    from job seekers who landed interviews
-                  </p>
-                </div>
-              </div>
+                      <item.icon size={16} className="text-[#d92335]" />
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
 
               <ul className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm font-bold">
-                {["Free to start", "No credit card", "10 templates"].map((item) => (
+                {["Free to start", "No credit card", "PDF export"].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <Check size={16} strokeWidth={3} /> {item}
                   </li>
@@ -285,21 +273,26 @@ export function HomeV2() {
         </div>
       </section>
 
-      {/* Trusted strip */}
+      {/* What's inside strip */}
       <section className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-12">
         <Reveal>
           <div className="rounded-[28px] bg-white px-6 py-7 shadow-[0_18px_45px_rgba(16,19,46,0.07)] sm:px-10">
             <p className="text-center text-[11px] font-extrabold tracking-[0.16em] text-slate-400">
-              TRUSTED BY JOB SEEKERS APPLYING TO
+              WHAT&apos;S INSIDE RESUMLY
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-xl font-extrabold text-slate-400 sm:justify-between sm:px-4">
-              {["Google", "Microsoft", "Amazon", "Meta", "Netflix", "Spotify"].map(
-                (name) => (
-                  <span key={name} className="transition hover:text-[#10132e]">
-                    {name}
-                  </span>
-                ),
-              )}
+              {[
+                { label: "10 templates", href: "/templates" },
+                { label: "AI polish", href: "#features" },
+                { label: "ATS Checker", href: "/ats-checker" },
+                { label: "Job match", href: "#features" },
+                { label: "Cover letters", href: "#features" },
+                { label: "PDF export", href: "#features" },
+              ].map((item) => (
+                <Link key={item.label} href={item.href} className="transition hover:text-[#10132e]">
+                  {item.label}
+                </Link>
+              ))}
             </div>
           </div>
         </Reveal>
@@ -359,10 +352,14 @@ export function HomeV2() {
               </div>
               <h3 className="mt-6 text-2xl font-extrabold">ATS Checker</h3>
               <p className="mt-2 leading-7 text-slate-500">
-                See exactly how applicant systems read your resume, then fix
-                what&apos;s missing.
+                Paste your resume, get a score out of 100 and a fix list in
+                priority order — free, no sign-up, and your text stays in your
+                browser.
               </p>
-              <div className="mt-10 space-y-5">
+              <p className="mt-8 text-[10px] font-extrabold tracking-[0.14em] text-slate-400">
+                EXAMPLE BREAKDOWN
+              </p>
+              <div className="mt-4 space-y-5">
                 {bars.map((bar, i) => (
                   <div key={bar.label} className="grid grid-cols-[86px_1fr_42px] items-center gap-3 text-sm">
                     <span className="font-semibold">{bar.label}</span>
@@ -380,6 +377,13 @@ export function HomeV2() {
                   </div>
                 ))}
               </div>
+              <Link
+                href="/ats-checker"
+                className="group mt-8 inline-flex items-center gap-2 font-bold text-[#d92335]"
+              >
+                Try the free ATS Checker
+                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+              </Link>
             </article>
           </Reveal>
         </div>
@@ -396,7 +400,7 @@ export function HomeV2() {
               icon: Download,
               color: "#07838a",
               title: "Instant PDF",
-              text: "Pixel-perfect PDF, PNG and JPG export in one click.",
+              text: "PDF, PNG and JPG export in one click, ready to send.",
             },
             {
               icon: Sparkles,
@@ -517,40 +521,53 @@ export function HomeV2() {
 
         <div className="mt-16 grid gap-6 lg:grid-cols-[1.55fr_1fr]">
           <Reveal>
-            <figure className="flex h-full flex-col rounded-[28px] bg-white p-7 shadow-[0_20px_50px_rgba(16,19,46,0.07)] sm:p-9">
-              <div className="flex gap-1 text-[#f5a623]">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={18} fill="currentColor" strokeWidth={0} />
+            <article className="flex h-full flex-col rounded-[28px] bg-white p-7 shadow-[0_20px_50px_rgba(16,19,46,0.07)] sm:p-9">
+              <p className="text-[11px] font-extrabold tracking-[0.16em] text-[#d92335]">
+                HOW THE ATS CHECK WORKS
+              </p>
+              <h3 className="mt-4 text-xl font-bold leading-8 sm:text-[22px]">
+                Paste your resume and we score what applicant systems actually
+                look for — then tell you what to fix first.
+              </h3>
+              <ul className="mt-5 grid gap-x-8 gap-y-3 text-[15px] font-semibold text-slate-600 sm:grid-cols-2">
+                {[
+                  "Contact details found",
+                  "Clear section headings",
+                  "Action verbs & numbers",
+                  "Weak phrases flagged",
+                  "Keyword match vs the job post",
+                  "Length & bullet points",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <Check size={16} strokeWidth={3} className="shrink-0 text-[#079669]" />
+                    {item}
+                  </li>
                 ))}
-              </div>
-              <blockquote className="mt-5 text-xl font-bold leading-8 sm:text-[22px]">
-                “I rebuilt my resume in one evening. Two weeks later I had three
-                interview calls — the ATS check showed me exactly what was missing.”
-              </blockquote>
-              <figcaption className="mt-auto flex items-center gap-3 pt-8">
-                <span className="flex size-11 items-center justify-center rounded-full bg-[#07838a] text-xs font-extrabold text-white">
-                  MR
-                </span>
-                <span>
-                  <span className="block font-extrabold">Mahmud Rahman</span>
-                  <span className="block text-sm text-slate-500">Frontend Developer, Dhaka</span>
-                </span>
-              </figcaption>
-            </figure>
+              </ul>
+              <Link
+                href="/ats-checker"
+                className="group mt-auto inline-flex items-center gap-2 pt-8 font-bold text-[#d92335]"
+              >
+                Check my resume free
+                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+              </Link>
+            </article>
           </Reveal>
 
           <Reveal delay={0.1}>
             <div className="h-full rounded-[28px] bg-[#d92335] p-7 text-white shadow-[0_24px_55px_rgba(217,35,53,0.28)] sm:p-9">
-              <p className="text-5xl font-extrabold tracking-tight">94/100</p>
-              <p className="mt-2 text-white/80">average ATS score after one polish pass</p>
+              <p className="text-5xl font-extrabold tracking-tight">Free</p>
+              <p className="mt-2 text-white/80">
+                ATS checker with no sign-up — your text never leaves your browser
+              </p>
               <div className="mt-8 grid grid-cols-2 gap-6 border-t border-white/35 pt-6">
                 <div>
-                  <p className="text-2xl font-extrabold">&lt; 5 min</p>
-                  <p className="mt-1 text-sm text-white/75">to finished resume</p>
+                  <p className="text-2xl font-extrabold">10</p>
+                  <p className="mt-1 text-sm text-white/75">ATS-friendly templates</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-extrabold">100% free</p>
-                  <p className="mt-1 text-sm text-white/75">to start</p>
+                  <p className="text-2xl font-extrabold">PDF</p>
+                  <p className="mt-1 text-sm text-white/75">plus PNG &amp; JPG export</p>
                 </div>
               </div>
             </div>
@@ -564,7 +581,7 @@ export function HomeV2() {
                 Ready to build your resume?
               </h2>
               <p className="mt-2 text-white/60">
-                Free to start. Finished in minutes. Yours to download.
+                Free to start. No credit card. Yours to download.
               </p>
             </div>
             <Link

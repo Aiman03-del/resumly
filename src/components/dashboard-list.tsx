@@ -65,8 +65,8 @@ export function DashboardList({ items }: { items: DashboardItem[] }) {
     <button
       type="button"
       onClick={() => setView(key)}
-      className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
-        view === key ? "bg-primary text-primary-fg" : "text-foreground/60 hover:bg-muted"
+      className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+        view === key ? "bg-[#10132e] text-white shadow-md" : "text-slate-500 hover:bg-[#f3e7d3] hover:text-[#10132e]"
       }`}
     >
       {label} <span className="opacity-70">({count})</span>
@@ -76,28 +76,28 @@ export function DashboardList({ items }: { items: DashboardItem[] }) {
   return (
     <>
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-6">
-        <div className="flex gap-1.5">
+        <div className="flex w-fit gap-1 rounded-full border border-[#eadfce] bg-white p-1 shadow-sm">
           {tab("active", "Resumes", activeCount)}
           {tab("trash", "Trash", trashCount)}
         </div>
 
         <div className="flex flex-1 gap-2 sm:justify-end">
           <div className="relative flex-1 sm:max-w-xs">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40" />
+            <Search size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search resumes…"
               aria-label="Search resumes"
-              className="w-full pl-8 pr-3 py-2 rounded-lg border border-border bg-background text-sm"
+              className="w-full rounded-full border border-[#e4d8c3] bg-white py-2.5 pl-10 pr-4 text-sm text-[#10132e] shadow-sm outline-none transition placeholder:text-slate-400 focus:border-[#d92335] focus:ring-4 focus:ring-[#d92335]/10"
             />
           </div>
           <select
             value={sort}
             onChange={(event) => setSort(event.target.value as SortKey)}
             aria-label="Sort resumes"
-            className="px-3 py-2 rounded-lg border border-border bg-background text-sm"
+            className="max-w-[46%] shrink-0 rounded-full border border-[#e4d8c3] bg-white px-3.5 py-2.5 text-sm font-medium text-[#10132e] shadow-sm outline-none transition focus:border-[#d92335]"
           >
             {SORTS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -109,15 +109,17 @@ export function DashboardList({ items }: { items: DashboardItem[] }) {
       </div>
 
       {view === "trash" && trashCount > 0 && (
-        <p className="text-xs text-foreground/50 mb-4">
+        <p className="mb-4 text-xs font-medium text-slate-500">
           Resumes in the trash can be restored or deleted permanently.
         </p>
       )}
 
       {visible.length === 0 ? (
-        <div className="text-center py-24 text-foreground/50">
-          {view === "trash" ? <Trash2 size={32} className="mx-auto mb-3" /> : <FileText size={32} className="mx-auto mb-3" />}
-          <p>
+        <div className="rounded-[28px] border border-dashed border-[#e4d8c3] bg-white/70 px-6 py-16 text-center text-slate-500 sm:py-20">
+          <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-[#f3e7d3] text-[#d92335]">
+            {view === "trash" ? <Trash2 size={26} /> : <FileText size={26} />}
+          </span>
+          <p className="mx-auto max-w-sm text-[15px] leading-6">
             {query
               ? `No resumes match “${query}”.`
               : view === "trash"
@@ -127,14 +129,14 @@ export function DashboardList({ items }: { items: DashboardItem[] }) {
           {view === "active" && !query && (
             <Link
               href="/builder/new"
-              className="inline-flex items-center gap-1.5 mt-4 px-4 py-2 rounded-full bg-primary text-primary-fg text-sm font-medium"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#d92335] px-6 py-3 text-sm font-bold text-white shadow-[0_14px_30px_rgba(217,35,53,0.28)] transition hover:-translate-y-0.5 hover:bg-[#c31e30]"
             >
               <Plus size={15} /> New Resume
             </Link>
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {visible.map((item) => (
             <ResumeCard
               key={item.id}

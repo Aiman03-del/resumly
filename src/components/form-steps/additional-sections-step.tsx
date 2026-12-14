@@ -167,8 +167,8 @@ export function AdditionalSectionStep<T extends SectionType>({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-lg sm:text-xl font-semibold">{config[type].title}</h2>
-        <p className="text-sm text-muted-foreground mt-1">
+        <h2 className="text-xl font-extrabold tracking-tight text-[#10132e] sm:text-2xl">{config[type].title}</h2>
+        <p className="mt-1 text-sm text-slate-500">
           {config[type].description}
         </p>
       </div>
@@ -176,12 +176,12 @@ export function AdditionalSectionStep<T extends SectionType>({
       {fields.map((field, index) => (
         <div
           key={field.id}
-          className="relative rounded-xl border border-border p-4 space-y-3"
+          className="relative space-y-3 rounded-3xl border border-[#eadfce] bg-[#fffdf8] p-4 sm:p-5"
         >
           <button
             type="button"
             onClick={() => remove(index)}
-            className="absolute right-3 top-3 text-foreground/40 hover:text-red-500"
+            className="absolute right-3 top-3 text-foreground/40 hover:text-[#d92335]"
             aria-label={`Remove ${config[type].title.toLowerCase()} item ${index + 1}`}
           >
             <Trash2 size={16} />
@@ -210,7 +210,7 @@ export function AdditionalSectionStep<T extends SectionType>({
             append({ name: "", provider: "", date: "", credentialUrl: "", description: "" });
           }
         }}
-        className="flex items-center gap-1.5 text-sm text-primary font-medium"
+        className="flex items-center gap-1.5 text-sm font-bold text-[#d92335] hover:underline"
       >
         <Plus size={16} />
         {config[type].add}
@@ -227,10 +227,10 @@ function Field({
 }) {
   return (
     <div>
-      <label className="text-sm font-medium">{label}</label>
+      <label className="text-sm font-bold text-[#10132e]">{label}</label>
       <input
         {...props}
-        className="w-full mt-1 px-3 py-2.5 rounded-lg border border-border bg-background"
+        className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base"
       />
     </div>
   );
@@ -244,11 +244,11 @@ function TextArea({
 }) {
   return (
     <div>
-      <label className="text-sm font-medium">{label}</label>
+      <label className="text-sm font-bold text-[#10132e]">{label}</label>
       <textarea
         {...props}
         rows={3}
-        className="w-full mt-1 px-3 py-2.5 rounded-lg border border-border bg-background resize-y"
+        className="mt-1.5 w-full min-w-0 rounded-2xl border border-[#e4d8c3] bg-[#f7f1e6]/70 px-4 py-3 text-sm text-[#10132e] placeholder:text-slate-400 outline-none transition focus:border-[#d92335] focus:bg-white focus:ring-4 focus:ring-[#d92335]/10 sm:text-base resize-y"
       />
     </div>
   );
