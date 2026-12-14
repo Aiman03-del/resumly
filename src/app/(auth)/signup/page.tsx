@@ -8,7 +8,6 @@ import { AlertCircle, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { PasswordInput } from "@/components/password-input";
 import { PasswordStrengthMeter } from "@/components/password-strength-meter";
-import { getPasswordStrength, MIN_PASSWORD_LENGTH } from "@/lib/password-strength";
 import { toast } from "sonner";
 
 export default function SignupPage() {
@@ -18,12 +17,11 @@ export default function SignupPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [checkEmail, setCheckEmail] = useState(false);
-  const passwordIsStrong = getPasswordStrength(password).isStrong;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!passwordIsStrong) {
-      setError("Please choose a stronger password that meets all the requirements below.");
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters.");
       return;
     }
     setLoading(true);
@@ -40,7 +38,7 @@ export default function SignupPage() {
       if (signupError.message.includes("User already registered")) {
         setError("An account with this email already exists. Try logging in instead.");
       } else if (signupError.message.includes("Password should be")) {
-        setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
+        setError("Password must be at least 6 characters.");
       } else {
         setError(signupError.message);
       }
@@ -102,9 +100,12 @@ export default function SignupPage() {
               onChange={(event) => setPassword(event.target.value)}
               required
               autoComplete="new-password"
-              placeholder="Create a strong password"
+              placeholder="Create a password"
             />
             <PasswordStrengthMeter password={password} />
+            <p className="mt-1.5 text-xs text-foreground/50">
+              At least 6 characters. The checklist is only a suggestion — it is not required.
+            </p>
           </div>
 
           {error && (
@@ -116,7 +117,7 @@ export default function SignupPage() {
 
           <button
             type="submit"
-            disabled={loading || !passwordIsStrong}
+            disabled={loading}
             className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-primary text-primary-fg font-medium disabled:opacity-60"
           >
             {loading && <Loader2 size={16} className="animate-spin" />}
