@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, LogOut, Menu, Settings, User as UserIcon, X } from "lucide-react";
 import {
@@ -72,8 +73,15 @@ export function Navbar() {
     <header className="no-print sticky top-0 z-50 border-b border-[#eadfce] bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-[76px] max-w-[1300px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <div className="flex items-center gap-10">
-          <Link href="/" aria-label="Resumly home" className="flex items-center gap-2.5">
-            <span className="flex size-11 items-center justify-center rounded-xl bg-[#d92335] text-[22px] font-extrabold text-white shadow-sm">R</span>
+          <Link href="/" aria-label="Resumly home" className="group flex items-center gap-2.5">
+            <Image
+              src="/Resumly.png"
+              alt=""
+              width={40}
+              height={40}
+              priority
+              className="size-10 object-contain transition duration-300 ease-out group-hover:-rotate-3 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
+            />
             <span className="text-[22px] font-extrabold tracking-tight text-[#10132e]">Resumly</span>
             <span className="hidden rounded-full bg-[#f6e8d2] px-3 py-1 text-xs font-extrabold text-[#d92335] sm:inline-flex">AI ✦</span>
           </Link>
