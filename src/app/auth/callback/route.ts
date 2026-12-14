@@ -3,10 +3,9 @@ import { safeRedirect } from "@/lib/safe-redirect";
 import { NextRequest, NextResponse } from "next/server";
 
 /**
- * Landing point for Supabase auth redirects:
- * - Google OAuth ("Continue with Google" on /login and /signup)
- * - Email confirmation links from sign-up
- * Both arrive with a PKCE `code` that is exchanged for a session cookie,
+ * Landing point for Supabase auth redirects (email confirmation links
+ * from sign-up, password reset). They arrive with a PKCE `code` that is
+ * exchanged for a session cookie,
  * then the user is sent to the dashboard (or a safe same-site `next` path).
  */
 export async function GET(request: NextRequest) {
@@ -14,10 +13,8 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
   const next = safeRedirect(searchParams.get("next"));
 
-  // The provider (or Supabase) can send the user back with an error instead
-  // of a code, e.g. when Google sign-in is cancelled or not configured.
   if (searchParams.get("error")) {
-    return NextResponse.redirect(`${origin}/login?error=oauth_failed`);
+    return NextResponse.redirect(`${origin}/login?error=confirmation_failed`);
   }
 
   if (!code) {

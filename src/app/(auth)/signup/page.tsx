@@ -9,9 +9,7 @@ import { PasswordInput } from "@/components/password-input";
 import { PasswordStrengthMeter } from "@/components/password-strength-meter";
 import { toast } from "sonner";
 import {
-  AuthDivider,
   AuthShell,
-  GoogleButton,
   authErrorClass,
   authInputClass,
   authLabelClass,
@@ -107,9 +105,6 @@ export default function SignupPage() {
         </>
       }
     >
-      <GoogleButton disabled={loading} />
-      <AuthDivider />
-
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="email" className={authLabelClass}>Email</label>

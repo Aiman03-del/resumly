@@ -10,9 +10,7 @@ import { Logo } from "@/components/logo";
 import { PasswordInput } from "@/components/password-input";
 import { toast } from "sonner";
 import {
-  AuthDivider,
   AuthShell,
-  GoogleButton,
   authErrorClass,
   authInputClass,
   authLabelClass,
@@ -33,10 +31,6 @@ function LoginForm() {
     if (confirmationError === "confirmation_failed") {
       toast.error("Email confirmation failed", {
         description: "The link may have expired. Please sign up again.",
-      });
-    } else if (confirmationError === "oauth_failed") {
-      toast.error("Google sign-in didn't finish", {
-        description: "Please try again, or log in with your email and password.",
       });
     }
   }, [confirmationError]);
@@ -83,9 +77,6 @@ function LoginForm() {
         </>
       }
     >
-      <GoogleButton disabled={loading} />
-      <AuthDivider />
-
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="email" className={authLabelClass}>Email</label>
